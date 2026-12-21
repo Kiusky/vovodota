@@ -637,8 +637,7 @@ footer .rotulo-designer {
     z-index: -1;
     pointer-events: none;
     overflow: hidden;
-    filter: blur(3px) brightness(0.88);
-    transform: scale(1.02);
+    filter: brightness(0.75);
     transition: filter 1s ease;
 }
 
