@@ -591,9 +591,9 @@ function prepararMusicas() {
         'audio/musica3.mp3'
     ];
 
-    const musicas = arquivosMusicas.map(function(caminho, indice) {
+    const musicas = arquivosMusicas.map(function(caminho) {
         const audio = new Audio(caminho);
-        audio.preload = indice === 0 ? 'auto' : 'none';
+        audio.preload = 'auto';
         audio.volume = 0.5;
         audio.muted = true;
         return audio;
@@ -751,14 +751,6 @@ function prepararMusicas() {
 
         tocarMusicaAtual();
 
-        setTimeout(function() {
-            musicas.forEach(function(musica) {
-                if (musica.preload !== 'auto') {
-                    musica.preload = 'auto';
-                    musica.load();
-                }
-            });
-        }, 3000);
     }
 
     aguardarLiberacao(function() {
