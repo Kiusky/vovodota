@@ -486,10 +486,14 @@ function prepararSonsBotoes() {
         sonsLiberados = true;
 
         [somMachado, somClique, somPassarMouse].forEach(function(som) {
+            som.muted = true;
             som.play().then(function() {
                 som.pause();
                 som.currentTime = 0;
-            }).catch(function() {});
+                som.muted = false;
+            }).catch(function() {
+                som.muted = false;
+            });
         });
     }
 
