@@ -40,7 +40,7 @@ function iniciarFundoAnimado(quandoPronto) {
     function montarAnimacao(dadosAnimacao) {
         const animacao = animacaoFundo = lottie.loadAnimation({
             container: caixaFundo,
-            renderer: 'svg',
+            renderer: 'canvas',
             loop: true,
             autoplay: true,
             animationData: dadosAnimacao,
@@ -59,19 +59,11 @@ function iniciarFundoAnimado(quandoPronto) {
         return;
     }
 
-    fetch('json/fundo.json')
-        .then(function(resposta) {
-            if (!resposta.ok) throw new Error('fundo nao encontrado');
-            return resposta.json();
-        })
-        .then(montarAnimacao)
-        .catch(function() {
-            if (typeof dadosFundo !== 'undefined') {
-                montarAnimacao(dadosFundo);
-            } else {
-                avisarPronto();
-            }
-        });
+    if (typeof dadosFundo !== 'undefined') {
+        montarAnimacao(dadosFundo);
+    } else {
+        avisarPronto();
+    }
 }
 
 function carregarPagina() {
@@ -90,9 +82,6 @@ function carregarPagina() {
 
     const audios = [
         'audio/intro.mp3',
-        'audio/musica1.mp3',
-        'audio/musica2.mp3',
-        'audio/musica3.mp3',
         'audio/tic.mp3',
         'audio/clic.mp3',
         'audio/machado.mp3',
@@ -133,6 +122,7 @@ function carregarPagina() {
         audio.src = caminho;
         audio.load();
     });
+
 
 
     setTimeout(function() {
@@ -601,9 +591,9 @@ function prepararMusicas() {
         'audio/musica3.mp3'
     ];
 
-    const musicas = arquivosMusicas.map(function(caminho) {
+    const musicas = arquivosMusicas.map(function(caminho, indice) {
         const audio = new Audio(caminho);
-        audio.preload = 'auto';
+        audio.preload = indice === 0 ? 'auto' : 'none';
         audio.volume = 0.5;
         audio.muted = true;
         return audio;
@@ -760,6 +750,15 @@ function prepararMusicas() {
         }
 
         tocarMusicaAtual();
+
+        setTimeout(function() {
+            musicas.forEach(function(musica) {
+                if (musica.preload !== 'auto') {
+                    musica.preload = 'auto';
+                    musica.load();
+                }
+            });
+        }, 3000);
     }
 
     aguardarLiberacao(function() {
@@ -890,7 +889,7 @@ let caixaEfeito = null;
 let animacaoEfeito = null;
 let efeitoAtual = '';
 
-function iniciarEfeito(nome, arquivo, dadosEmbutidos) {
+function iniciarEfeito(nome, dadosEmbutidos) {
     if (efeitoAtual === nome) return;
     pararEfeito();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -916,15 +915,7 @@ function iniciarEfeito(nome, arquivo, dadosEmbutidos) {
         }
     }
 
-    fetch(arquivo)
-        .then(function(resposta) {
-            if (!resposta.ok) throw new Error('efeito nao encontrado');
-            return resposta.json();
-        })
-        .then(montarEfeito)
-        .catch(function() {
-            if (dadosEmbutidos) montarEfeito(dadosEmbutidos);
-        });
+    if (dadosEmbutidos) montarEfeito(dadosEmbutidos);
 }
 
 function pararEfeito() {
@@ -987,7 +978,7 @@ function atualizarContagemAniversario() {
         fotoAniversario = true;
         prefixo = '';
         mensagem = 'Hoje é o dia do VOVO';
-        iniciarEfeito('confetes', 'json/aniversario.json',
+        iniciarEfeito('confetes',
             typeof dadosAniversario !== 'undefined' ? dadosAniversario : null);
     } else if (diasFaltando <= 30 && diasFaltando > 0) {
         deveMostrar = true;
@@ -1005,20 +996,20 @@ function atualizarContagemAniversario() {
 
     if (!(mesAtual === MES_ANIVERSARIO && diaAtual === DIA_ANIVERSARIO)) {
         if ((mesAtual === 12 && diaAtual === 31) || (mesAtual === 1 && diaAtual <= 12)) {
-            iniciarEfeito('fogos', 'json/ano-novo.json',
+            iniciarEfeito('fogos',
                 typeof dadosAnoNovo !== 'undefined' ? dadosAnoNovo : null);
             deveMostrar = true;
             prefixo = '';
             mensagem = 'Feliz ' + (mesAtual === 12 ? anoAtual + 1 : anoAtual);
         } else if (Math.floor((new Date(anoAtual, mesAtual - 1, diaAtual) - domingoDePascoa(anoAtual)) / 86400000) >= -6 &&
                    Math.floor((new Date(anoAtual, mesAtual - 1, diaAtual) - domingoDePascoa(anoAtual)) / 86400000) <= 0) {
-            iniciarEfeito('pascoa', 'json/pascoa.json',
+            iniciarEfeito('pascoa',
                 typeof dadosPascoa !== 'undefined' ? dadosPascoa : null);
             deveMostrar = true;
             prefixo = '';
             mensagem = 'Feliz Páscoa';
         } else if (mesAtual === 12 && diaAtual <= 25) {
-            iniciarEfeito('neve', 'json/natal.json',
+            iniciarEfeito('neve',
                 typeof dadosNatal !== 'undefined' ? dadosNatal : null);
             deveMostrar = true;
             prefixo = '';
