@@ -493,6 +493,7 @@ function prepararSonsBotoes() {
         });
     }
 
+    document.addEventListener('pointerdown', liberarSons, { once: true });
     document.addEventListener('click', liberarSons, { once: true });
     document.addEventListener('touchstart', liberarSons, { once: true });
     document.addEventListener('keydown', liberarSons, { once: true });
@@ -747,9 +748,25 @@ function prepararMusicas() {
         tocarMusicaAtual();
     }
 
+    function desbloquearMusicas() {
+        musicas.forEach(function(musica) {
+            if (musica === musicaAtual) return;
+            musica.muted = true;
+            musica.play().then(function() {
+                musica.pause();
+                musica.currentTime = 0;
+                musica.muted = estaMudo;
+            }).catch(function() {
+                musica.muted = estaMudo;
+            });
+        });
+    }
+
     function iniciarSequenciaMusicas() {
         if (sequenciaIniciada) return;
         sequenciaIniciada = true;
+
+        tirarMudoAutomaticamente();
 
         if (!aberturaJaTocadaAntes) {
             indiceMusica = 0;
@@ -760,10 +777,11 @@ function prepararMusicas() {
         }
 
         tocarMusicaAtual();
+        desbloquearMusicas();
     }
 
     aguardarLiberacao(function() {
-        ['click', 'mousemove', 'mousedown', 'touchstart', 'touchend', 'keydown'].forEach(function(nomeEvento) {
+        ['pointerdown', 'click', 'mousedown', 'touchstart', 'touchend', 'keydown'].forEach(function(nomeEvento) {
             window.addEventListener(nomeEvento, iniciarSequenciaMusicas, { once: true });
         });
     });
