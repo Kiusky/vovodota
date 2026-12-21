@@ -40,7 +40,7 @@ function iniciarFundoAnimado(quandoPronto) {
     function montarAnimacao(dadosAnimacao) {
         const animacao = animacaoFundo = lottie.loadAnimation({
             container: caixaFundo,
-            renderer: 'canvas',
+            renderer: 'svg',
             loop: true,
             autoplay: true,
             animationData: dadosAnimacao,
@@ -59,11 +59,19 @@ function iniciarFundoAnimado(quandoPronto) {
         return;
     }
 
-    if (typeof dadosFundo !== 'undefined') {
-        montarAnimacao(dadosFundo);
-    } else {
-        avisarPronto();
-    }
+    fetch('json/fundo.json')
+        .then(function(resposta) {
+            if (!resposta.ok) throw new Error('fundo nao encontrado');
+            return resposta.json();
+        })
+        .then(montarAnimacao)
+        .catch(function() {
+            if (typeof dadosFundo !== 'undefined') {
+                montarAnimacao(dadosFundo);
+            } else {
+                avisarPronto();
+            }
+        });
 }
 
 function carregarPagina() {
@@ -82,6 +90,9 @@ function carregarPagina() {
 
     const audios = [
         'audio/intro.mp3',
+        'audio/musica1.mp3',
+        'audio/musica2.mp3',
+        'audio/musica3.mp3',
         'audio/tic.mp3',
         'audio/clic.mp3',
         'audio/machado.mp3',
@@ -122,7 +133,6 @@ function carregarPagina() {
         audio.src = caminho;
         audio.load();
     });
-
 
 
     setTimeout(function() {
@@ -750,7 +760,6 @@ function prepararMusicas() {
         }
 
         tocarMusicaAtual();
-
     }
 
     aguardarLiberacao(function() {
@@ -881,7 +890,7 @@ let caixaEfeito = null;
 let animacaoEfeito = null;
 let efeitoAtual = '';
 
-function iniciarEfeito(nome, dadosEmbutidos) {
+function iniciarEfeito(nome, arquivo, dadosEmbutidos) {
     if (efeitoAtual === nome) return;
     pararEfeito();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -907,7 +916,15 @@ function iniciarEfeito(nome, dadosEmbutidos) {
         }
     }
 
-    if (dadosEmbutidos) montarEfeito(dadosEmbutidos);
+    fetch(arquivo)
+        .then(function(resposta) {
+            if (!resposta.ok) throw new Error('efeito nao encontrado');
+            return resposta.json();
+        })
+        .then(montarEfeito)
+        .catch(function() {
+            if (dadosEmbutidos) montarEfeito(dadosEmbutidos);
+        });
 }
 
 function pararEfeito() {
@@ -970,7 +987,7 @@ function atualizarContagemAniversario() {
         fotoAniversario = true;
         prefixo = '';
         mensagem = 'Hoje é o dia do VOVO';
-        iniciarEfeito('confetes',
+        iniciarEfeito('confetes', 'json/aniversario.json',
             typeof dadosAniversario !== 'undefined' ? dadosAniversario : null);
     } else if (diasFaltando <= 30 && diasFaltando > 0) {
         deveMostrar = true;
@@ -988,20 +1005,20 @@ function atualizarContagemAniversario() {
 
     if (!(mesAtual === MES_ANIVERSARIO && diaAtual === DIA_ANIVERSARIO)) {
         if ((mesAtual === 12 && diaAtual === 31) || (mesAtual === 1 && diaAtual <= 12)) {
-            iniciarEfeito('fogos',
+            iniciarEfeito('fogos', 'json/ano-novo.json',
                 typeof dadosAnoNovo !== 'undefined' ? dadosAnoNovo : null);
             deveMostrar = true;
             prefixo = '';
             mensagem = 'Feliz ' + (mesAtual === 12 ? anoAtual + 1 : anoAtual);
         } else if (Math.floor((new Date(anoAtual, mesAtual - 1, diaAtual) - domingoDePascoa(anoAtual)) / 86400000) >= -6 &&
                    Math.floor((new Date(anoAtual, mesAtual - 1, diaAtual) - domingoDePascoa(anoAtual)) / 86400000) <= 0) {
-            iniciarEfeito('pascoa',
+            iniciarEfeito('pascoa', 'json/pascoa.json',
                 typeof dadosPascoa !== 'undefined' ? dadosPascoa : null);
             deveMostrar = true;
             prefixo = '';
             mensagem = 'Feliz Páscoa';
         } else if (mesAtual === 12 && diaAtual <= 25) {
-            iniciarEfeito('neve',
+            iniciarEfeito('neve', 'json/natal.json',
                 typeof dadosNatal !== 'undefined' ? dadosNatal : null);
             deveMostrar = true;
             prefixo = '';
