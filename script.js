@@ -480,6 +480,10 @@ function prepararSonsBotoes() {
     somMachado.volume = 0.5;
 
     let sonsLiberados = false;
+    let primeiroClique = true;
+
+    document.addEventListener('keydown', function() { primeiroClique = false; }, { once: true });
+    document.addEventListener('touchstart', function() { primeiroClique = false; }, { once: true });
 
     function liberarSons() {
         if (sonsLiberados) return;
@@ -528,6 +532,11 @@ function prepararSonsBotoes() {
 
     function tocarSomClique(evento) {
         if (!sonsLiberados) return;
+
+        if (primeiroClique) {
+            primeiroClique = false;
+            return;
+        }
 
         if (ehBotaoJanela(evento.target)) {
             evento.stopPropagation();
