@@ -424,19 +424,6 @@ function criarJanelaEscolhaAplicativo(nomeAplicativo, enderecoNavegador) {
 
         setTimeout(fecharJanela, 150);
     });
-
-    janela.addEventListener('click', function(evento) {
-        if (evento.target === janela) {
-            fecharJanela();
-        }
-    });
-
-    document.addEventListener('keydown', function fecharComEsc(evento) {
-        if (evento.key === 'Escape') {
-            fecharJanela();
-            document.removeEventListener('keydown', fecharComEsc);
-        }
-    });
 }
 
 function prepararLinksAplicativos() {
@@ -510,7 +497,9 @@ function prepararSonsBotoes() {
         return alvo.closest && (
             alvo.closest('#botao-abrir-aplicativo') ||
             alvo.closest('#botao-abrir-navegador') ||
-            alvo.closest('#botao-cancelar')
+            alvo.closest('#botao-cancelar') ||
+            alvo.closest('.icone-informacao') ||
+            alvo.closest('#caixa-contagem')
         );
     }
 
@@ -522,9 +511,10 @@ function prepararSonsBotoes() {
     function tocarSomPassarMouse(evento) {
         if (!sonsLiberados) return;
 
-        const ehBotao = evento.target.closest && evento.target.closest('.botao');
+        const ehBotao = evento.target.closest &&
+            (evento.target.closest('.botao') || ehBotaoJanela(evento.target));
 
-        if (ehBotao && !ehControleAudio(evento.target) && !ehBotaoJanela(evento.target)) {
+        if (ehBotao && !ehControleAudio(evento.target)) {
             somPassarMouse.currentTime = 0;
             somPassarMouse.play().catch(function() {});
         }
@@ -535,6 +525,13 @@ function prepararSonsBotoes() {
 
         if (primeiroClique) {
             primeiroClique = false;
+            return;
+        }
+
+        if (ehControleAudio(evento.target)) {
+            evento.stopPropagation();
+            somClique.currentTime = 0;
+            somClique.play().catch(function() {});
             return;
         }
 
@@ -551,7 +548,6 @@ function prepararSonsBotoes() {
 
         if (evento.target.closest && evento.target.closest('.imagem-clicavel')) return;
         if (evento.target.closest && evento.target.closest('.imagem-nome')) return;
-        if (ehControleAudio(evento.target)) return;
 
         if (evento.target.closest && evento.target.closest('.botao')) {
             somClique.currentTime = 0;
@@ -571,6 +567,19 @@ function prepararSonsBotoes() {
                 botao.addEventListener('click', tocarSomClique);
             }
         });
+
+        const caixaContagem = document.getElementById('caixa-contagem');
+        if (caixaContagem && !caixaContagem.hasAttribute('data-som-ligado')) {
+            caixaContagem.setAttribute('data-som-ligado', 'true');
+            caixaContagem.addEventListener('click', tocarSomClique);
+        }
+
+        document.querySelectorAll('#botao-mudo, #botao-proxima-musica').forEach(function(botao) {
+            if (!botao.hasAttribute('data-som-ligado')) {
+                botao.setAttribute('data-som-ligado', 'true');
+                botao.addEventListener('click', tocarSomClique);
+            }
+        });
     }
 
     const observadorJanela = new MutationObserver(function(mudancas) {
@@ -578,11 +587,13 @@ function prepararSonsBotoes() {
             if (mudanca.addedNodes.length) {
                 const janela = document.getElementById('janela-escolha-aplicativo');
                 if (janela) {
-                    janela.querySelectorAll('button').forEach(function(botao) {
+                    janela.querySelectorAll('button, .icone-informacao').forEach(function(botao) {
                         if (!botao.hasAttribute('data-som-janela')) {
                             botao.setAttribute('data-som-janela', 'true');
                             botao.addEventListener('click', tocarSomClique);
-                            botao.addEventListener('mouseenter', tocarSomPassarMouse);
+                            if (botao.tagName === 'BUTTON') {
+                                botao.addEventListener('mouseenter', tocarSomPassarMouse);
+                            }
                         }
                     });
                 }
@@ -595,6 +606,10 @@ function prepararSonsBotoes() {
 
     document.body.addEventListener('click', function(evento) {
         if (!sonsLiberados) return;
+        if (primeiroClique) {
+            primeiroClique = false;
+            return;
+        }
 
         const ehBotao = evento.target.closest && evento.target.closest('.botao');
         const ehImagemVovo = evento.target.closest && evento.target.closest('.imagem-clicavel');

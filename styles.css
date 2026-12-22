@@ -146,7 +146,7 @@
         }
 
         #link-apoia-se {
-            left: 30px;
+            right: 30px;
         }
 
         #link-apoia-se img {
@@ -154,7 +154,7 @@
         }
 
         #link-doe-sangue {
-            right: 30px;
+            left: 30px;
         }
 
         #link-doe-sangue img {
@@ -174,10 +174,10 @@
                 width: 70px;
             }
             #link-apoia-se {
-                left: 15px;
+                right: 15px;
             }
             #link-doe-sangue {
-                right: 15px;
+                left: 15px;
             }
             .botao-rodape {
                 opacity: 0.8;
@@ -201,10 +201,10 @@
                 width: 60px;
             }
             #link-apoia-se {
-                left: 10px;
+                right: 10px;
             }
             #link-doe-sangue {
-                right: 10px;
+                left: 10px;
             }
             .botao-rodape {
                 opacity: 0.9;
@@ -438,8 +438,8 @@ footer .rotulo-designer {
 
     #link-apoia-se img { width: 45px; }
     #link-doe-sangue img { width: 55px; }
-    #link-apoia-se { left: 15px; bottom: 15px; }
-    #link-doe-sangue { right: 15px; bottom: 15px; }
+    #link-apoia-se { right: 15px; bottom: 15px; }
+    #link-doe-sangue { left: 15px; bottom: 15px; }
     
     footer { font-size: 9px; margin-bottom: 5px; }
     footer .nome-designer { font-size: 10px; }
