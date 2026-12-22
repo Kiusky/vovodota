@@ -1020,36 +1020,42 @@ function atualizarContagemAniversario() {
 
     let deveMostrar = false;
     let fotoAniversario = false;
+    let efeitoAniversario = false;
     let mensagem = '';
     let prefixo = 'Faltam ';
 
     if (mesAtual === MES_ANIVERSARIO && diaAtual === DIA_ANIVERSARIO + 1) {
         deveMostrar = true;
         fotoAniversario = true;
+        efeitoAniversario = true;
         prefixo = '';
         mensagem = 'VOVO fez aniversário ontem';
     } else if (mesAtual === MES_ANIVERSARIO && diaAtual === DIA_ANIVERSARIO) {
         deveMostrar = true;
         fotoAniversario = true;
+        efeitoAniversario = true;
         prefixo = '';
         mensagem = 'Hoje é o dia do VOVO';
-        iniciarEfeito('confetes', 'json/aniversario.json',
-            typeof dadosAniversario !== 'undefined' ? dadosAniversario : null);
     } else if (diasFaltando <= 30 && diasFaltando > 0) {
         deveMostrar = true;
-        fotoAniversario = true;
         const horas = Math.floor((diferenca % 86400000) / 3600000);
         const minutos = Math.floor((diferenca % 3600000) / 60000);
         const segundos = Math.floor((diferenca % 60000) / 1000);
 
         if (diasFaltando === 0) {
             mensagem = horas + 'h ' + minutos + 'm ' + segundos + 's';
+        } else if (diasFaltando === 1) {
+            prefixo = 'Falta ';
+            mensagem = '1 dia, ' + horas + 'h ' + minutos + 'm ' + segundos + 's';
         } else {
             mensagem = diasFaltando + ' dias, ' + horas + 'h ' + minutos + 'm ' + segundos + 's';
         }
     }
 
-    if (!(mesAtual === MES_ANIVERSARIO && diaAtual === DIA_ANIVERSARIO)) {
+    if (efeitoAniversario) {
+        iniciarEfeito('aniversario', 'json/aniversario.json',
+            typeof dadosAniversario !== 'undefined' ? dadosAniversario : null);
+    } else {
         if ((mesAtual === 12 && diaAtual === 31) || (mesAtual === 1 && diaAtual <= 12)) {
             iniciarEfeito('fogos', 'json/ano-novo.json',
                 typeof dadosAnoNovo !== 'undefined' ? dadosAnoNovo : null);
@@ -1101,7 +1107,7 @@ function atualizarContagemAniversario() {
         elementoPrefixo.style.display = prefixo ? '' : 'none';
     }
     if (elementoContagem) elementoContagem.innerHTML = mensagem;
-    if (elementoTexto && prefixo !== 'Faltam ') {
+    if (elementoTexto && prefixo.indexOf('Falta') !== 0) {
         elementoTexto.style.animation = 'pulsar-alarme 0.3s infinite';
     } else if (elementoTexto) {
         elementoTexto.style.animation = 'pulsar-alarme 1s infinite';
