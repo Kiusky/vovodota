@@ -7,9 +7,9 @@
   "contaCriada": 1377006144,
   "criadaEm": "20/08/2013",
   "status": {
-    "estado": "jogando",
-    "jogo": "Dota 2",
-    "jogoId": 570
+    "estado": "online",
+    "jogo": null,
+    "jogoId": null
   },
   "totalAnalisadas": 500,
   "primeiraData": 1790206814,
@@ -254,7 +254,7 @@
       "nome": "Spirit Breaker",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/spirit_breaker.png",
       "partidas": 55,
-      "percentual": 11.0
+      "percentual": 11
     },
     {
       "id": 6,
@@ -275,7 +275,7 @@
       "nome": "Crystal Maiden",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png",
       "partidas": 40,
-      "percentual": 8.0
+      "percentual": 8
     }
   ],
   "companheiros": [
