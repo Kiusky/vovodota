@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const PERFIL_ID = 76561198268358383;
+const PERFIL_ID = 308092655;
 const TOTAL_PARTIDAS = 500;
 const CONTA_ANONIMA = 4294967295;
 const BASE_STEAM64 = 76561197960265728n;
