@@ -7,9 +7,9 @@
   "contaCriada": 1450204143,
   "criadaEm": "15/12/2015",
   "status": {
-    "estado": "offline",
-    "jogo": null,
-    "jogoId": null
+    "estado": "jogando",
+    "jogo": "Dota 2",
+    "jogoId": 570
   },
   "totalAnalisadas": 396,
   "primeiraData": 1786742851,
