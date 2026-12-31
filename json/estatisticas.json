@@ -12,19 +12,19 @@
     "jogoId": 570
   },
   "totalAnalisadas": 396,
-  "primeiraData": 1786746440,
-  "ultimaData": 1798740761,
+  "primeiraData": 1786750395,
+  "ultimaData": 1798744260,
   "heroisDiferentes": 52,
   "companheirosDiferentes": 325,
-  "adversariosDiferentes": 566,
-  "classificadas": 222,
-  "naoClassificadas": 174,
+  "adversariosDiferentes": 567,
+  "classificadas": 223,
+  "naoClassificadas": 173,
   "iluminados": 202,
   "temidos": 194,
   "partidasPorDia": 3.3,
   "diaMaisJogado": {
     "dia": "sexta",
-    "partidas": 71
+    "partidas": 70
   },
   "diasSemana": [
     {
@@ -41,11 +41,11 @@
     },
     {
       "dia": "quinta",
-      "partidas": 60
+      "partidas": 61
     },
     {
       "dia": "sexta",
-      "partidas": 71
+      "partidas": 70
     },
     {
       "dia": "sábado",
@@ -73,6 +73,14 @@
     "partidas": 9
   },
   "ultimas": [
+    {
+      "id": 40,
+      "nome": "Venomancer",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
+      "data": 1798744260,
+      "lobby": 7,
+      "lado": "iluminados"
+    },
     {
       "id": 40,
       "nome": "Venomancer",
@@ -224,14 +232,6 @@
       "data": 1798399106,
       "lobby": 7,
       "lado": "temidos"
-    },
-    {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798326715,
-      "lobby": 0,
-      "lado": "iluminados"
     }
   ],
   "herois": [
@@ -239,8 +239,8 @@
       "id": 40,
       "nome": "Venomancer",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "partidas": 54,
-      "percentual": 13.6
+      "partidas": 55,
+      "percentual": 13.9
     },
     {
       "id": 42,
@@ -335,13 +335,13 @@
       }
     },
     {
-      "nome": "Winchester 1873",
-      "foto": "https://avatars.steamstatic.com/bb2445eec4cf5420df26f81f509f2e712180abb1_medium.jpg",
-      "partidas": 14,
+      "nome": "Malcolm",
+      "foto": "https://avatars.steamstatic.com/c55131501f891d4200df40d97ce354a6c351f967_medium.jpg",
+      "partidas": 13,
       "heroiFavorito": {
-        "id": 21,
-        "nome": "Windranger",
-        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/windrunner.png",
+        "id": 93,
+        "nome": "Slark",
+        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/slark.png",
         "partidas": 4
       }
     }
