@@ -1,3 +1,8 @@
+@media (min-width: 900px) {
+    html {
+        overflow: hidden;
+    }
+}
 body.estatisticas-abertas {
     overflow: hidden;
 }
