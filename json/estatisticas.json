@@ -1,179 +1,155 @@
 {
-  "perfil": 308092655,
-  "nome": "vovo dota",
-  "foto": "https://avatars.steamstatic.com/6ba3365fff6bc0ddc4543cea85f6768567bc4458_full.jpg",
-  "urlPerfil": "https://steamcommunity.com/profiles/76561198268358383/",
+  "perfil": 293879595,
+  "nome": "® DanielTzz",
+  "foto": "https://avatars.steamstatic.com/9e2a78b69ed86cb99efadfff667406729f1b9d4c_full.jpg",
+  "urlPerfil": "https://steamcommunity.com/profiles/76561198254145323/",
   "pais": "BR",
-  "contaCriada": 1450204143,
-  "criadaEm": "15/12/2015",
+  "contaCriada": 1444232823,
+  "criadaEm": "07/10/2015",
   "status": {
     "estado": "offline",
     "jogo": null,
     "jogoId": null
   },
-  "totalAnalisadas": 396,
-  "primeiraData": 1786829314,
-  "ultimaData": 1798749945,
-  "heroisDiferentes": 52,
-  "companheirosDiferentes": 327,
-  "adversariosDiferentes": 567,
-  "classificadas": 223,
-  "naoClassificadas": 173,
-  "iluminados": 203,
-  "temidos": 193,
-  "partidasPorDia": 3.3,
+  "totalAnalisadas": 500,
+  "primeiraData": 1779585120,
+  "ultimaData": 1798749585,
+  "heroisDiferentes": 44,
+  "companheirosDiferentes": 357,
+  "adversariosDiferentes": 847,
+  "classificadas": 0,
+  "naoClassificadas": 500,
+  "iluminados": 259,
+  "temidos": 241,
+  "partidasPorDia": 5.2,
   "diaMaisJogado": {
-    "dia": "sexta",
-    "partidas": 68
+    "dia": "sábado",
+    "partidas": 180
   },
   "diasSemana": [
     {
       "dia": "segunda",
-      "partidas": 53
+      "partidas": 7
     },
     {
       "dia": "terça",
-      "partidas": 44
+      "partidas": 51
     },
     {
       "dia": "quarta",
-      "partidas": 59
+      "partidas": 40
     },
     {
       "dia": "quinta",
-      "partidas": 63
+      "partidas": 38
     },
     {
       "dia": "sexta",
-      "partidas": 68
+      "partidas": 59
     },
     {
       "dia": "sábado",
-      "partidas": 58
+      "partidas": 180
     },
     {
       "dia": "domingo",
-      "partidas": 51
+      "partidas": 125
     }
   ],
   "horarioPico": {
-    "hora": 16,
-    "partidas": 121
+    "hora": 21,
+    "partidas": 64
   },
   "maiorSequencia": {
-    "id": 102,
-    "nome": "Abaddon",
-    "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/abaddon.png",
-    "partidas": 8
+    "id": 6,
+    "nome": "Drow Ranger",
+    "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/drow_ranger.png",
+    "partidas": 6
   },
   "heroiMomento": {
-    "id": 25,
-    "nome": "Lina",
-    "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-    "partidas": 8
+    "id": 63,
+    "nome": "Weaver",
+    "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png",
+    "partidas": 7
   },
   "ultimas": [
     {
-      "id": 31,
-      "nome": "Lich",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lich.png",
-      "data": 1798749945,
+      "id": 71,
+      "nome": "Spirit Breaker",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/spirit_breaker.png",
+      "data": 1798749585,
+      "lobby": 0,
+      "lado": "temidos"
+    },
+    {
+      "id": 63,
+      "nome": "Weaver",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png",
+      "data": 1798747861,
+      "lobby": 0,
+      "lado": "temidos"
+    },
+    {
+      "id": 52,
+      "nome": "Leshrac",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/leshrac.png",
+      "data": 1798746015,
       "lobby": 0,
       "lado": "iluminados"
     },
     {
-      "id": 84,
-      "nome": "Ogre Magi",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ogre_magi.png",
-      "data": 1798748035,
+      "id": 26,
+      "nome": "Lion",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lion.png",
+      "data": 1798425445,
       "lobby": 0,
       "lado": "iluminados"
     },
     {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798744260,
-      "lobby": 7,
+      "id": 63,
+      "nome": "Weaver",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png",
+      "data": 1798423925,
+      "lobby": 0,
+      "lado": "temidos"
+    },
+    {
+      "id": 2,
+      "nome": "Axe",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/axe.png",
+      "data": 1798406201,
+      "lobby": 12,
       "lado": "iluminados"
     },
     {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798740761,
-      "lobby": 7,
+      "id": 35,
+      "nome": "Sniper",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sniper.png",
+      "data": 1798403091,
+      "lobby": 12,
       "lado": "iluminados"
     },
     {
       "id": 25,
       "nome": "Lina",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798672011,
-      "lobby": 0,
-      "lado": "temidos"
-    },
-    {
-      "id": 85,
-      "nome": "Undying",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/undying.png",
-      "data": 1798668381,
-      "lobby": 7,
-      "lado": "iluminados"
-    },
-    {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798664786,
-      "lobby": 7,
-      "lado": "iluminados"
-    },
-    {
-      "id": 85,
-      "nome": "Undying",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/undying.png",
-      "data": 1798580351,
-      "lobby": 0,
-      "lado": "temidos"
-    },
-    {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798578831,
-      "lobby": 0,
-      "lado": "temidos"
-    },
-    {
-      "id": 53,
-      "nome": "Nature's Prophet",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/furion.png",
-      "data": 1798577202,
-      "lobby": 0,
-      "lado": "temidos"
-    },
-    {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798574290,
+      "data": 1798401381,
       "lobby": 0,
       "lado": "iluminados"
     },
     {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798570947,
-      "lobby": 7,
-      "lado": "temidos"
+      "id": 23,
+      "nome": "Kunkka",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/kunkka.png",
+      "data": 1798397686,
+      "lobby": 12,
+      "lado": "iluminados"
     },
     {
-      "id": 85,
-      "nome": "Undying",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/undying.png",
-      "data": 1798493971,
+      "id": 63,
+      "nome": "Weaver",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png",
+      "data": 1798395835,
       "lobby": 0,
       "lado": "temidos"
     },
@@ -181,152 +157,165 @@
       "id": 25,
       "nome": "Lina",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798491345,
+      "data": 1798328101,
       "lobby": 0,
       "lado": "temidos"
     },
     {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798489600,
-      "lobby": 0,
-      "lado": "iluminados"
-    },
-    {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798486861,
-      "lobby": 7,
-      "lado": "temidos"
-    },
-    {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798484017,
-      "lobby": 7,
-      "lado": "temidos"
-    },
-    {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798410190,
+      "id": 26,
+      "nome": "Lion",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lion.png",
+      "data": 1798326362,
       "lobby": 0,
       "lado": "temidos"
     },
     {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798408191,
+      "id": 63,
+      "nome": "Weaver",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png",
+      "data": 1798319557,
       "lobby": 0,
       "lado": "iluminados"
     },
     {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798405297,
-      "lobby": 7,
+      "id": 6,
+      "nome": "Drow Ranger",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/drow_ranger.png",
+      "data": 1798252362,
+      "lobby": 0,
+      "lado": "temidos"
+    },
+    {
+      "id": 63,
+      "nome": "Weaver",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png",
+      "data": 1798250407,
+      "lobby": 0,
+      "lado": "iluminados"
+    },
+    {
+      "id": 63,
+      "nome": "Weaver",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png",
+      "data": 1798248367,
+      "lobby": 0,
+      "lado": "temidos"
+    },
+    {
+      "id": 63,
+      "nome": "Weaver",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png",
+      "data": 1798246627,
+      "lobby": 0,
+      "lado": "iluminados"
+    },
+    {
+      "id": 128,
+      "nome": "Snapfire",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/snapfire.png",
+      "data": 1798227882,
+      "lobby": 12,
+      "lado": "iluminados"
+    },
+    {
+      "id": 35,
+      "nome": "Sniper",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sniper.png",
+      "data": 1798224407,
+      "lobby": 12,
+      "lado": "iluminados"
+    },
+    {
+      "id": 20,
+      "nome": "Vengeful Spirit",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/vengefulspirit.png",
+      "data": 1798221854,
+      "lobby": 0,
       "lado": "iluminados"
     }
   ],
   "herois": [
     {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "partidas": 55,
-      "percentual": 13.9
-    },
-    {
-      "id": 42,
-      "nome": "Wraith King",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/skeleton_king.png",
-      "partidas": 37,
-      "percentual": 9.3
-    },
-    {
-      "id": 85,
-      "nome": "Undying",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/undying.png",
-      "partidas": 32,
-      "percentual": 8.1
-    },
-    {
-      "id": 28,
-      "nome": "Slardar",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/slardar.png",
-      "partidas": 29,
-      "percentual": 7.3
-    },
-    {
       "id": 25,
       "nome": "Lina",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "partidas": 28,
-      "percentual": 7.1
+      "partidas": 120,
+      "percentual": 24
     },
     {
-      "id": 102,
-      "nome": "Abaddon",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/abaddon.png",
+      "id": 11,
+      "nome": "Shadow Fiend",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png",
+      "partidas": 107,
+      "percentual": 21.4
+    },
+    {
+      "id": 53,
+      "nome": "Nature's Prophet",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/furion.png",
+      "partidas": 37,
+      "percentual": 7.4
+    },
+    {
+      "id": 63,
+      "nome": "Weaver",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png",
       "partidas": 20,
-      "percentual": 5.1
+      "percentual": 4
+    },
+    {
+      "id": 26,
+      "nome": "Lion",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lion.png",
+      "partidas": 19,
+      "percentual": 3.8
+    },
+    {
+      "id": 8,
+      "nome": "Juggernaut",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png",
+      "partidas": 19,
+      "percentual": 3.8
     }
   ],
   "companheiros": [
     {
       "nome": "Ⱪiusⱪy",
       "foto": "https://avatars.steamstatic.com/9c24a00668fc67ca814d4bb622b67fd8782bd43f_medium.jpg",
-      "partidas": 65,
+      "partidas": 267,
       "heroiFavorito": {
         "id": 75,
         "nome": "Silencer",
         "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/silencer.png",
-        "partidas": 13
+        "partidas": 38
       }
     },
     {
-      "nome": "Mugetsu",
-      "foto": "https://avatars.steamstatic.com/ad0392ff36be024159b0fcd29c8ff55d45fa6863_medium.jpg",
-      "partidas": 28,
+      "nome": "◄R¡sª→",
+      "foto": "https://avatars.steamstatic.com/5315dde4b4112f950b40720f5ff64f3ef60b43db_medium.jpg",
+      "partidas": 63,
       "heroiFavorito": {
-        "id": 34,
-        "nome": "Tinker",
-        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tinker.png",
-        "partidas": 6
+        "id": 68,
+        "nome": "Ancient Apparition",
+        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ancient_apparition.png",
+        "partidas": 35
       }
     },
     {
-      "nome": "Twitch.tv/devay",
-      "foto": "https://avatars.steamstatic.com/ce0d6e5fd70d3adf7c5d909494356279e59437d7_medium.jpg",
-      "partidas": 26,
+      "nome": "LABAXURIAS",
+      "foto": "https://avatars.steamstatic.com/d37028b681cb33bdeecc97609da3c556e3ab22fb_medium.jpg",
+      "partidas": 41,
       "heroiFavorito": {
-        "id": 85,
-        "nome": "Undying",
-        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/undying.png",
+        "id": 101,
+        "nome": "Skywrath Mage",
+        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/skywrath_mage.png",
         "partidas": 5
       }
     },
     {
-      "nome": "DoctorBR",
-      "foto": "https://avatars.steamstatic.com/716b327468618afcb403a4165cc029bdf7656c85_medium.jpg",
-      "partidas": 22,
-      "heroiFavorito": {
-        "id": 30,
-        "nome": "Witch Doctor",
-        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/witch_doctor.png",
-        "partidas": 3
-      }
-    },
-    {
-      "nome": "klutz",
-      "foto": "https://avatars.steamstatic.com/3745594a39b28d19f3c6f6028e230ec976302598_medium.jpg",
-      "partidas": 20,
+      "nome": "Bayer",
+      "foto": "https://avatars.steamstatic.com/6e7e6ad61468290f5149097624e3dd867158b03f_medium.jpg",
+      "partidas": 33,
       "heroiFavorito": {
         "id": 56,
         "nome": "Clinkz",
@@ -335,47 +324,58 @@
       }
     },
     {
-      "nome": "Malcolm",
-      "foto": "https://avatars.steamstatic.com/c55131501f891d4200df40d97ce354a6c351f967_medium.jpg",
-      "partidas": 13,
+      "nome": "OneBullet",
+      "foto": "https://avatars.steamstatic.com/db8279b9a1ee3d7e062fc759947ad77dfda65d7e_medium.jpg",
+      "partidas": 32,
       "heroiFavorito": {
-        "id": 93,
-        "nome": "Slark",
-        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/slark.png",
+        "id": 37,
+        "nome": "Warlock",
+        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/warlock.png",
+        "partidas": 22
+      }
+    },
+    {
+      "nome": "frist_",
+      "foto": "https://avatars.steamstatic.com/0fe28877f6abc9d7f2c21ccbf171620c6efd0299_medium.jpg",
+      "partidas": 30,
+      "heroiFavorito": {
+        "id": 131,
+        "nome": "Ringmaster",
+        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ringmaster.png",
         "partidas": 4
       }
     }
   ],
   "adversarios": [
     {
-      "nome": "BolicoPreto",
-      "foto": "https://avatars.steamstatic.com/8cae7297a0c3707306035d91228412a3362a725a_medium.jpg",
-      "partidas": 5
-    },
-    {
-      "nome": "TT",
-      "foto": "https://avatars.steamstatic.com/96e8bf015032cb9cbcd73a2dc2931a974aa1eb3c_medium.jpg",
+      "nome": "[R.R.] Shadowolf",
+      "foto": "https://avatars.steamstatic.com/2f4ae7e3762161ad01f563e2c75d4c0f0e5db52c_medium.jpg",
       "partidas": 3
     },
     {
-      "nome": "larissa",
-      "foto": "https://avatars.steamstatic.com/00cbd6d86cd2d1b0e0a98a7b92d82fb9ab34c507_medium.jpg",
+      "nome": "Rangel188",
+      "foto": "https://avatars.steamstatic.com/e6fa39bd483e3870d3df34de9911223ede3db197_medium.jpg",
       "partidas": 3
     },
     {
-      "nome": "Chama",
-      "foto": "https://avatars.steamstatic.com/7f31c12a1e8ed10f8af5edca7244b603dcd8f640_medium.jpg",
+      "nome": "HeadHunter",
+      "foto": "https://avatars.steamstatic.com/287aab58d28835f68ba4530c5534663ac49e57bf_medium.jpg",
       "partidas": 3
     },
     {
-      "nome": "TiTanZiNhO",
-      "foto": "https://avatars.steamstatic.com/0ac45ebeb8ae8abdae3a713faf0f0554d9d3d428_medium.jpg",
-      "partidas": 2
+      "nome": "Scarlet Overkill",
+      "foto": "https://avatars.steamstatic.com/b5c1716392b9b95c22c1127a715d508a77e4e2b3_medium.jpg",
+      "partidas": 3
     },
     {
-      "nome": "€Ł ĆΔŁƗЖŦØ",
-      "foto": "https://avatars.steamstatic.com/50d417c0cab0a969919bd1ed9b1c2ff63c5b5d62_medium.jpg",
-      "partidas": 2
+      "nome": "BORA TOMAR UMA",
+      "foto": "https://avatars.steamstatic.com/3f047b3f32cb74f4508b21449e48a82fbc447cbe_medium.jpg",
+      "partidas": 3
+    },
+    {
+      "nome": "C4T",
+      "foto": "https://avatars.steamstatic.com/e036be69123440367a7898be46e71006667c25d0_medium.jpg",
+      "partidas": 3
     }
   ]
 }
