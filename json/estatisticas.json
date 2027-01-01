@@ -7,7 +7,7 @@
   "contaCriada": 1450204143,
   "criadaEm": "15/12/2015",
   "status": {
-    "estado": "online",
+    "estado": "offline",
     "jogo": null,
     "jogoId": null
   },
@@ -498,9 +498,9 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198149481599/",
       "pais": "",
       "status": {
-        "estado": "online",
-        "jogo": null,
-        "jogoId": null
+        "estado": "jogando",
+        "jogo": "Dota 2",
+        "jogoId": 570
       },
       "ultimaOnline": 0,
       "criadaEm": "11/08/2014",
