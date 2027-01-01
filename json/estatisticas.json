@@ -16,7 +16,7 @@
   "ultimaData": 1798749945,
   "heroisDiferentes": 52,
   "companheirosDiferentes": 327,
-  "adversariosDiferentes": 567,
+  "adversariosDiferentes": 566,
   "classificadas": 223,
   "naoClassificadas": 173,
   "iluminados": 203,
@@ -353,11 +353,6 @@
       "partidas": 5
     },
     {
-      "nome": "TT",
-      "foto": "https://avatars.steamstatic.com/96e8bf015032cb9cbcd73a2dc2931a974aa1eb3c_medium.jpg",
-      "partidas": 3
-    },
-    {
       "nome": "larissa",
       "foto": "https://avatars.steamstatic.com/00cbd6d86cd2d1b0e0a98a7b92d82fb9ab34c507_medium.jpg",
       "partidas": 3
@@ -375,6 +370,11 @@
     {
       "nome": "€Ł ĆΔŁƗЖŦØ",
       "foto": "https://avatars.steamstatic.com/50d417c0cab0a969919bd1ed9b1c2ff63c5b5d62_medium.jpg",
+      "partidas": 2
+    },
+    {
+      "nome": "l30n4rd0",
+      "foto": "https://avatars.steamstatic.com/c4f4414f11e0b65d161850ef52ceee136021dbcf_medium.jpg",
       "partidas": 2
     }
   ]
