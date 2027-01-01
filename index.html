@@ -541,7 +541,7 @@ document.addEventListener('DOMContentLoaded', function() {
         trilha.appendChild(preenchimento);
         return trilha;
     }
-    function linha(srcImagem, classeImagem, nome, valor, percentualBarra, detalhe) {
+    function linha(srcImagem, classeImagem, nome, valor, percentualBarra, detalhe, pessoa, tipo) {
         const item = elemento('div', 'estatisticas-linha');
         item.appendChild(imagem(srcImagem, classeImagem, nome));
         const meio = elemento('div', 'estatisticas-linha-meio');
@@ -552,6 +552,18 @@ document.addEventListener('DOMContentLoaded', function() {
         if (detalhe) meio.appendChild(detalhe);
         meio.appendChild(barra(percentualBarra));
         item.appendChild(meio);
+        if (pessoa && pessoa.urlPerfil) {
+            const link = document.createElement('a');
+            link.href = pessoa.urlPerfil;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.className = 'estatisticas-caixinha';
+            link.title = 'Abrir a Steam de ' + nome;
+            link.appendChild(item);
+            link.appendChild(balaoDaPessoa(pessoa, tipo));
+            sonsNaCaixinha(link);
+            return link;
+        }
         return item;
     }
     function fato(icone, valor, rotulo) {
@@ -562,6 +574,123 @@ document.addEventListener('DOMContentLoaded', function() {
         textos.appendChild(elemento('span', '', rotulo));
         caixa.appendChild(textos);
         return caixa;
+    }
+
+    function formatarDataHora(segundos) {
+        return new Intl.DateTimeFormat('pt-BR', {timeZone: 'America/Rio_Branco', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}).format(new Date(segundos * 1000)).replace(', ', ' · ');
+    }
+    function numeroBalao(valor, rotulo) {
+        const caixa = elemento('div', 'estatisticas-balao-numero');
+        caixa.appendChild(elemento('strong', '', valor));
+        caixa.appendChild(elemento('span', '', rotulo));
+        return caixa;
+    }
+    function balaoDaPartida(partida) {
+        const resultado = partida.resultado;
+        const balao = elemento('div', 'estatisticas-balao ' + (resultado.vitoria ? 'vitoria' : 'derrota'));
+        const topo = elemento('div', 'estatisticas-balao-topo');
+        topo.appendChild(elemento('strong', 'estatisticas-balao-resultado', resultado.vitoria ? 'VITÓRIA' : 'DERROTA'));
+        const selos = {folga: 'FÁCIL', massacre: 'MASSACRE', apertada: 'DIFÍCIL'};
+        if (resultado.selo && selos[resultado.selo]) topo.appendChild(elemento('span', 'estatisticas-balao-selo', selos[resultado.selo]));
+        balao.appendChild(topo);
+        balao.appendChild(elemento('p', 'estatisticas-balao-heroi', partida.nome + ' · ' + (partida.lado === 'iluminados' ? 'Iluminados' : 'Temidos')));
+        const grade = elemento('div', 'estatisticas-balao-grade');
+        grade.appendChild(numeroBalao(String(resultado.abates), 'Abates'));
+        grade.appendChild(numeroBalao(String(resultado.mortes), 'Mortes'));
+        grade.appendChild(numeroBalao(String(resultado.assistencias), 'Assistências'));
+        grade.appendChild(numeroBalao(Math.round(resultado.duracao / 60) + ' min', 'Duração'));
+        grade.appendChild(numeroBalao(resultado.placar[0] + ' × ' + resultado.placar[1], 'Placar final'));
+        grade.appendChild(numeroBalao(String(resultado.ouroPorMinuto), 'Ouro/min'));
+        balao.appendChild(grade);
+        balao.appendChild(elemento('p', 'estatisticas-balao-data', formatarDataHora(partida.data)));
+        return balao;
+    }
+
+    function balaoDaPessoa(pessoa, tipo) {
+        const balao = elemento('div', 'estatisticas-balao estatisticas-balao-pessoa ' + tipo);
+        const topo = elemento('div', 'estatisticas-balao-topo');
+        const nomeLinha = elemento('strong', 'estatisticas-balao-pessoa-nome', pessoa.nome);
+        if (pessoa.pais && /^[A-Za-z]{2}$/.test(pessoa.pais)) {
+            const bandeira = document.createElement('img');
+            bandeira.className = 'estatisticas-bandeira';
+            bandeira.src = 'https://flagcdn.com/w40/' + pessoa.pais.toLowerCase() + '.png';
+            bandeira.srcset = 'https://flagcdn.com/w80/' + pessoa.pais.toLowerCase() + '.png 2x';
+            bandeira.alt = pessoa.pais;
+            bandeira.title = pessoa.pais;
+            nomeLinha.appendChild(document.createTextNode(' '));
+            nomeLinha.appendChild(bandeira);
+        }
+        topo.appendChild(nomeLinha);
+        const estado = pessoa.status && pessoa.status.estado ? pessoa.status.estado : '';
+        if (estado) {
+            const seloStatus = elemento('span', 'estatisticas-balao-status ' + estado);
+            if (estado === 'jogando') {
+                if (Number(pessoa.status.jogoId) === 570 || pessoa.status.jogo === 'Dota 2') seloStatus.appendChild(imagem(ICONE_DOTA2, 'estatisticas-status-icone', 'Dota 2'));
+                seloStatus.appendChild(document.createTextNode(pessoa.status.jogo || 'agora'));
+            } else {
+                seloStatus.appendChild(document.createTextNode(estado));
+            }
+            topo.appendChild(seloStatus);
+        }
+        balao.appendChild(topo);
+        const grade = elemento('div', 'estatisticas-balao-grade');
+        grade.appendChild(numeroBalao(String(pessoa.partidas), tipo === 'companheiro' ? 'Partidas juntos' : 'Partidas contra'));
+        if (pessoa.percentual) grade.appendChild(numeroBalao(virgula(pessoa.percentual) + '%', 'Das suas partidas'));
+        if (pessoa.ultimaVez) grade.appendChild(numeroBalao(formatarData(pessoa.ultimaVez), tipo === 'companheiro' ? 'Última vez juntos' : 'Última vez contra'));
+        if (typeof pessoa.horarioPico === 'number') grade.appendChild(numeroBalao(pessoa.horarioPico + 'h', 'Horário de pico'));
+        if (pessoa.nivel) grade.appendChild(numeroBalao(String(pessoa.nivel), 'Nível da Steam'));
+        if (pessoa.criadaEm) grade.appendChild(numeroBalao(pessoa.criadaEm, 'Conta criada'));
+        if (estado === 'offline' && pessoa.ultimaOnline) grade.appendChild(numeroBalao(formatarDataHora(pessoa.ultimaOnline), 'Última vez online'));
+        balao.appendChild(grade);
+        if (pessoa.herois && pessoa.herois.length) {
+            balao.appendChild(elemento('p', 'estatisticas-balao-herois-titulo', tipo === 'companheiro' ? 'Heróis que mais joga com você' : 'Heróis que mais joga contra você'));
+            const lista = elemento('div', 'estatisticas-balao-herois');
+            pessoa.herois.forEach(function(heroi) {
+                const item = elemento('div', 'estatisticas-balao-heroi-item');
+                item.appendChild(imagem(heroi.icone, '', heroi.nome));
+                item.appendChild(elemento('span', '', heroi.nome + ' · ' + heroi.partidas));
+                lista.appendChild(item);
+            });
+            balao.appendChild(lista);
+        }
+        return balao;
+    }
+
+    function balaoDoHeroi(heroi) {
+        const balao = elemento('div', 'estatisticas-balao estatisticas-balao-pessoa estatisticas-balao-heroi');
+        const topo = elemento('div', 'estatisticas-balao-topo');
+        topo.appendChild(elemento('strong', 'estatisticas-balao-pessoa-nome', heroi.nome));
+        if (heroi.doMomento) topo.appendChild(elemento('span', 'estatisticas-balao-selo vitoria', 'Herói do momento'));
+        balao.appendChild(topo);
+        const grade = elemento('div', 'estatisticas-balao-grade');
+        grade.appendChild(numeroBalao(String(heroi.partidas), 'Partidas'));
+        grade.appendChild(numeroBalao(virgula(heroi.percentual) + '%', 'Das suas partidas'));
+        if (heroi.ultimaVez) grade.appendChild(numeroBalao(formatarData(heroi.ultimaVez), 'Última vez'));
+        if (typeof heroi.horarioPico === 'number') grade.appendChild(numeroBalao(heroi.horarioPico + 'h', 'Horário de pico'));
+        if (heroi.diaPico) grade.appendChild(numeroBalao(heroi.diaPico, 'Dia que mais joga'));
+        if (heroi.maiorSequencia) grade.appendChild(numeroBalao(heroi.maiorSequencia + (heroi.maiorSequencia === 1 ? ' seguida' : ' seguidas'), 'Maior sequência'));
+        if (heroi.lado) grade.appendChild(numeroBalao(heroi.lado, 'Lado que mais cai'));
+        if (heroi.maisJogaJunto) grade.appendChild(numeroBalao(heroi.maisJogaJunto.nome + ' · ' + heroi.maisJogaJunto.partidas, 'Mais joga junto'));
+        balao.appendChild(grade);
+        return balao;
+    }
+
+    const somTic = new Audio('audio/tic.mp3');
+    const somClic = new Audio('audio/clic.mp3');
+    function tocarTic() {
+        somTic.currentTime = 0;
+        somTic.play().catch(function() {});
+    }
+    function tocarClic() {
+        somClic.currentTime = 0;
+        somClic.play().catch(function() {});
+    }
+    function sonsNaCaixinha(elementoAlvo) {
+        elementoAlvo.addEventListener('mouseenter', tocarTic);
+        elementoAlvo.addEventListener('click', function(evento) {
+            evento.stopPropagation();
+            tocarClic();
+        });
     }
     function desenhar(dados) {
         conteudo.textContent = '';
@@ -603,7 +732,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const linhaStatus = elemento('p', 'estatisticas-status ' + estado);
             if (estado === 'jogando') {
                 if (Number(status.jogoId) === 570 || status.jogo === 'Dota 2') linhaStatus.appendChild(imagem(ICONE_DOTA2, 'estatisticas-status-icone', 'Dota 2'));
-                linhaStatus.appendChild(document.createTextNode('jogando ' + (status.jogo || 'agora')));
+                linhaStatus.appendChild(document.createTextNode(status.jogo || 'agora'));
             } else {
                 linhaStatus.appendChild(document.createTextNode(estado));
             }
@@ -634,30 +763,34 @@ document.addEventListener('DOMContentLoaded', function() {
         caixaUltimas.appendChild(elemento('h3', 'estatisticas-secao', 'Últimas partidas'));
         const ultimas = elemento('div', 'estatisticas-ultimas');
         dados.ultimas.forEach(function(partida) {
-            const item = elemento('div', 'estatisticas-ultima ' + partida.lado);
+            const resultado = partida.resultado && typeof partida.resultado.vitoria === 'boolean' ? partida.resultado : null;
+            const item = elemento('div', 'estatisticas-ultima ' + partida.lado + (resultado ? (resultado.vitoria ? ' vitoria' : ' derrota') : ''));
             const icone = imagem(partida.icone, '', partida.nome);
-            icone.title = partida.nome + ' · ' + formatarData(partida.data) + ' · ' + (partida.lado === 'iluminados' ? 'Iluminados' : 'Temidos');
             item.appendChild(icone);
+            if (resultado) {
+                item.appendChild(balaoDaPartida(partida));
+                item.addEventListener('click', function(evento) {
+                    evento.stopPropagation();
+                    const aberto = item.classList.contains('aberto');
+                    ultimas.querySelectorAll('.estatisticas-ultima.aberto').forEach(function(outro) { outro.classList.remove('aberto'); });
+                    if (!aberto) item.classList.add('aberto');
+                });
+            }
+            sonsNaCaixinha(item);
             ultimas.appendChild(item);
         });
         caixaUltimas.appendChild(ultimas);
-        const legenda = elemento('p', 'estatisticas-legenda');
-        const legIluminados = elemento('span', 'iluminados');
-        legIluminados.appendChild(document.createElement('i'));
-        legIluminados.appendChild(document.createTextNode('Iluminados'));
-        const legTemidos = elemento('span', 'temidos');
-        legTemidos.appendChild(document.createElement('i'));
-        legTemidos.appendChild(document.createTextNode('Temidos'));
-        legenda.appendChild(legIluminados);
-        legenda.appendChild(legTemidos);
-        caixaUltimas.appendChild(legenda);
         conteudo.appendChild(caixaUltimas);
         const colunas = elemento('div', 'estatisticas-colunas');
         const colunaHerois = elemento('div', 'estatisticas-caixa');
         colunaHerois.appendChild(elemento('h3', 'estatisticas-secao', 'Heróis mais jogados'));
         const maiorHeroi = dados.herois.length ? dados.herois[0].partidas : 1;
         dados.herois.forEach(function(heroi) {
-            colunaHerois.appendChild(linha(heroi.icone, 'icone-heroi', heroi.nome, heroi.partidas + ' · ' + virgula(heroi.percentual) + '%', heroi.partidas / maiorHeroi * 100));
+            const caixinha = elemento('div', 'estatisticas-caixinha estatisticas-caixinha-heroi');
+            caixinha.appendChild(linha(heroi.icone, 'icone-heroi', heroi.nome, heroi.partidas + ' · ' + virgula(heroi.percentual) + '%', heroi.partidas / maiorHeroi * 100));
+            caixinha.appendChild(balaoDoHeroi(heroi));
+            sonsNaCaixinha(caixinha);
+            colunaHerois.appendChild(caixinha);
         });
         const colunaCompanheiros = elemento('div', 'estatisticas-caixa');
         colunaCompanheiros.appendChild(elemento('h3', 'estatisticas-secao', 'Companheiros de equipe'));
@@ -669,7 +802,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 detalhe.appendChild(imagem(companheiro.heroiFavorito.icone, '', companheiro.heroiFavorito.nome));
                 detalhe.appendChild(elemento('span', '', 'mais joga de ' + companheiro.heroiFavorito.nome + ' (' + companheiro.heroiFavorito.partidas + ')'));
             }
-            colunaCompanheiros.appendChild(linha(companheiro.foto, 'foto-pessoa', companheiro.nome, String(companheiro.partidas), companheiro.partidas / maiorCompanheiro * 100, detalhe));
+            colunaCompanheiros.appendChild(linha(companheiro.foto, 'foto-pessoa', companheiro.nome, String(companheiro.partidas), companheiro.partidas / maiorCompanheiro * 100, detalhe, companheiro, 'companheiro'));
         });
         colunas.appendChild(colunaHerois);
         colunas.appendChild(colunaCompanheiros);
@@ -677,7 +810,7 @@ document.addEventListener('DOMContentLoaded', function() {
         colunaAdversarios.appendChild(elemento('h3', 'estatisticas-secao', 'Adversários frequentes'));
         const maiorAdversario = dados.adversarios.length ? dados.adversarios[0].partidas : 1;
         dados.adversarios.forEach(function(adversario) {
-            colunaAdversarios.appendChild(linha(adversario.foto, 'foto-pessoa', adversario.nome, String(adversario.partidas), adversario.partidas / maiorAdversario * 100));
+            colunaAdversarios.appendChild(linha(adversario.foto, 'foto-pessoa', adversario.nome, String(adversario.partidas), adversario.partidas / maiorAdversario * 100, null, adversario, 'adversario'));
         });
         colunas.appendChild(colunaAdversarios);
         conteudo.appendChild(colunas);

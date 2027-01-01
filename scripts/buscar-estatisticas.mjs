@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const PERFIL_ID = 308092655;
+const PERFIL_ID = 308092655;//293879595 Teste Daniel GAY
 const TOTAL_PARTIDAS = 500;
 const CONTA_ANONIMA = 4294967295;
 const BASE_STEAM64 = 76561197960265728n;
@@ -106,16 +106,69 @@ function maiores(mapa, limite) {
     return Array.from(mapa.entries()).sort(function(a, b) { return b[1] - a[1]; }).slice(0, limite);
 }
 
+async function buscarDetalhes(chave, partidas) {
+    const detalhes = new Map();
+    for (const partida of partidas) {
+        try {
+            const dados = await consultar('IDOTA2Match_570/GetMatchDetails/v1/', {key: chave, match_id: partida.match_id});
+            if (dados.result) detalhes.set(partida.match_id, dados.result);
+        } catch (erro) {}
+    }
+    return detalhes;
+}
+
+function seloDaPartida(vitoria, diferenca, duracao) {
+    const massacre = diferenca >= 18 || (diferenca >= 12 && duracao < 1800);
+    if (massacre) return vitoria ? 'folga' : 'massacre';
+    if (diferenca <= 6) return 'apertada';
+    return null;
+}
+
+function resultadoDaPartida(detalhe, lado) {
+    if (!detalhe || typeof detalhe.radiant_win !== 'boolean') return null;
+    const iluminadosVenceram = detalhe.radiant_win;
+    const vitoria = lado === 'iluminados' ? iluminadosVenceram : !iluminadosVenceram;
+    const placarIluminados = Number(detalhe.radiant_score) || 0;
+    const placarTemidos = Number(detalhe.dire_score) || 0;
+    const jogador = (detalhe.players || []).find(function(item) {
+        return Number(item.account_id) === PERFIL_ID;
+    }) || {};
+    return {
+        vitoria: vitoria,
+        selo: seloDaPartida(vitoria, Math.abs(placarIluminados - placarTemidos), Number(detalhe.duration) || 0),
+        placar: lado === 'iluminados' ? [placarIluminados, placarTemidos] : [placarTemidos, placarIluminados],
+        duracao: Number(detalhe.duration) || 0,
+        abates: Number(jogador.kills) || 0,
+        mortes: Number(jogador.deaths) || 0,
+        assistencias: Number(jogador.assists) || 0,
+        ouroPorMinuto: Number(jogador.gold_per_min) || 0
+    };
+}
+
+async function buscarNivel(chave, conta) {
+    try {
+        const dados = await consultar('IPlayerService/GetSteamLevel/v1/', {key: chave, steamid: (BASE_STEAM64 + BigInt(conta)).toString()});
+        return dados.response && dados.response.player_level ? dados.response.player_level : null;
+    } catch (erro) {
+        return null;
+    }
+}
+
 async function principal() {
     const chave = process.env.STEAM_API_KEY;
     if (!chave) throw new Error('Falta o secret STEAM_API_KEY');
     const partidas = await buscarPartidas(chave);
     if (!partidas.length) throw new Error('Nenhuma partida encontrada para o perfil ' + PERFIL_ID);
     const herois = await buscarHerois(chave);
+    const detalhes = await buscarDetalhes(chave, partidas.slice(0, 20));
     const contagemHerois = new Map();
     const contagemCompanheiros = new Map();
     const contagemAdversarios = new Map();
     const heroisDosCompanheiros = new Map();
+    const heroisDosAdversarios = new Map();
+    const ultimaVezJuntos = new Map();
+    const horasJuntos = new Map();
+    const detalhesHerois = new Map();
     const partidasPorDiaSemana = [0, 0, 0, 0, 0, 0, 0];
     const partidasPorHora = new Array(24).fill(0);
     const diasJogados = new Set();
@@ -131,17 +184,28 @@ async function principal() {
         const jogador = jogadorDoPerfil(partida);
         if (!jogador) return;
         contar(contagemHerois, jogador.hero_id);
-        if (ladoDoJogador(jogador) === 'iluminados') iluminados += 1;
-        else temidos += 1;
+        if (!detalhesHerois.has(jogador.hero_id)) detalhesHerois.set(jogador.hero_id, {ultimaVez: 0, horas: new Array(24).fill(0), dias: [0, 0, 0, 0, 0, 0, 0], iluminados: 0, temidos: 0, companheiros: new Map()});
+        const detalheHeroi = detalhesHerois.get(jogador.hero_id);
+        if (partida.start_time > detalheHeroi.ultimaVez) detalheHeroi.ultimaVez = partida.start_time;
+        detalheHeroi.horas[local.getUTCHours()] += 1;
+        detalheHeroi.dias[local.getUTCDay()] += 1;
+        if (ladoDoJogador(jogador) === 'iluminados') { iluminados += 1; detalheHeroi.iluminados += 1; }
+        else { temidos += 1; detalheHeroi.temidos += 1; }
         partida.players.forEach(function(outro) {
             const conta = Number(outro.account_id);
             if (!conta || conta === CONTA_ANONIMA || conta === PERFIL_ID) return;
+            if (!ultimaVezJuntos.has(conta) || partida.start_time > ultimaVezJuntos.get(conta)) ultimaVezJuntos.set(conta, partida.start_time);
+            if (!horasJuntos.has(conta)) horasJuntos.set(conta, new Array(24).fill(0));
+            horasJuntos.get(conta)[local.getUTCHours()] += 1;
             if (outro.team_number === jogador.team_number) {
+                contar(detalheHeroi.companheiros, conta);
                 contar(contagemCompanheiros, conta);
                 if (!heroisDosCompanheiros.has(conta)) heroisDosCompanheiros.set(conta, new Map());
                 contar(heroisDosCompanheiros.get(conta), outro.hero_id);
             } else {
                 contar(contagemAdversarios, conta);
+                if (!heroisDosAdversarios.has(conta)) heroisDosAdversarios.set(conta, new Map());
+                contar(heroisDosAdversarios.get(conta), outro.hero_id);
             }
         });
     });
@@ -151,6 +215,10 @@ async function principal() {
     const topAdversarios = maiores(contagemAdversarios, 6);
     const perfis = await buscarPerfis(chave, [PERFIL_ID].concat(topCompanheiros.map(function(item) { return item[0]; }), topAdversarios.map(function(item) { return item[0]; })));
     const perfil = perfis.get(PERFIL_ID) || {};
+    const niveis = new Map();
+    for (const item of topCompanheiros.concat(topAdversarios)) {
+        niveis.set(item[0], await buscarNivel(chave, item[0]));
+    }
     const datas = partidas.map(function(partida) { return partida.start_time; });
     const diasSemana = ORDEM_DIAS.map(function(dia) {
         return {dia: NOMES_DIAS[dia], partidas: partidasPorDiaSemana[dia]};
@@ -165,6 +233,7 @@ async function principal() {
     let sequenciaAtual = 0;
     let heroiSequenciaAtual = null;
     let maiorSequencia = {id: 0, partidas: 0};
+    const maiorSequenciaPorHeroi = new Map();
     partidas.forEach(function(partida) {
         const jogador = jogadorDoPerfil(partida);
         const heroiId = jogador ? jogador.hero_id : null;
@@ -174,6 +243,7 @@ async function principal() {
             sequenciaAtual = heroiId === null ? 0 : 1;
         }
         if (sequenciaAtual > maiorSequencia.partidas) maiorSequencia = {id: heroiId, partidas: sequenciaAtual};
+        if (heroiId !== null && sequenciaAtual > (maiorSequenciaPorHeroi.get(heroiId) || 0)) maiorSequenciaPorHeroi.set(heroiId, sequenciaAtual);
     });
     const contagemMomento = new Map();
     partidas.slice(0, 20).forEach(function(partida) {
@@ -185,9 +255,31 @@ async function principal() {
         const heroi = herois.get(id) || {nome: 'Herói ' + id, icone: ''};
         return {id: id, nome: heroi.nome, icone: heroi.icone};
     }
-    function infoPessoa(conta, partidasJuntas) {
+    function infoPessoa(conta, partidasJuntas, heroisDaPessoa) {
         const pessoa = perfis.get(conta) || {};
-        return {nome: pessoa.personaname || String(conta), foto: pessoa.avatarmedium || pessoa.avatar || '', partidas: partidasJuntas};
+        const horas = horasJuntos.get(conta) || [];
+        let horaPicoPessoa = 0;
+        horas.forEach(function(quantidade, hora) {
+            if (quantidade > (horas[horaPicoPessoa] || 0)) horaPicoPessoa = hora;
+        });
+        return {
+            nome: pessoa.personaname || String(conta),
+            foto: pessoa.avatarmedium || pessoa.avatar || '',
+            partidas: partidasJuntas,
+            urlPerfil: pessoa.profileurl || '',
+            pais: pessoa.loccountrycode || '',
+            status: statusDoPerfil(pessoa),
+            ultimaOnline: pessoa.lastlogoff || 0,
+            criadaEm: pessoa.timecreated ? new Intl.DateTimeFormat('pt-BR', {timeZone: 'America/Rio_Branco', day: '2-digit', month: '2-digit', year: 'numeric'}).format(new Date(pessoa.timecreated * 1000)) : null,
+            nivel: niveis.get(conta) || null,
+            percentual: Math.round(partidasJuntas / total * 1000) / 10,
+            ultimaVez: ultimaVezJuntos.get(conta) || 0,
+            horarioPico: horaPicoPessoa,
+            herois: maiores(heroisDaPessoa || new Map(), 3).map(function(item) {
+                const heroi = infoHeroi(item[0]);
+                return {id: heroi.id, nome: heroi.nome, icone: heroi.icone, partidas: item[1]};
+            })
+        };
     }
     const dados = {
         perfil: PERFIL_ID,
@@ -217,14 +309,39 @@ async function principal() {
         ultimas: partidas.slice(0, 20).map(function(partida) {
             const jogador = jogadorDoPerfil(partida);
             const heroi = infoHeroi(jogador ? jogador.hero_id : 0);
-            return {id: heroi.id, nome: heroi.nome, icone: heroi.icone, data: partida.start_time, lobby: partida.lobby_type, lado: jogador ? ladoDoJogador(jogador) : 'iluminados'};
+            const lado = jogador ? ladoDoJogador(jogador) : 'iluminados';
+            return {id: heroi.id, nome: heroi.nome, icone: heroi.icone, data: partida.start_time, lobby: partida.lobby_type, lado: lado, resultado: resultadoDaPartida(detalhes.get(partida.match_id), lado)};
         }),
         herois: topHerois.map(function(item) {
             const heroi = infoHeroi(item[0]);
-            return {id: heroi.id, nome: heroi.nome, icone: heroi.icone, partidas: item[1], percentual: Math.round(item[1] / total * 1000) / 10};
+            const detalhe = detalhesHerois.get(item[0]) || {ultimaVez: 0, horas: [], dias: [], iluminados: 0, temidos: 0, companheiros: new Map()};
+            let horaPicoHeroi = 0;
+            detalhe.horas.forEach(function(quantidade, hora) {
+                if (quantidade > (detalhe.horas[horaPicoHeroi] || 0)) horaPicoHeroi = hora;
+            });
+            let diaPicoHeroi = 0;
+            detalhe.dias.forEach(function(quantidade, dia) {
+                if (quantidade > (detalhe.dias[diaPicoHeroi] || 0)) diaPicoHeroi = dia;
+            });
+            const junto = maiores(detalhe.companheiros, 1)[0];
+            const pessoaJunta = junto ? perfis.get(junto[0]) : null;
+            return {
+                id: heroi.id,
+                nome: heroi.nome,
+                icone: heroi.icone,
+                partidas: item[1],
+                percentual: Math.round(item[1] / total * 1000) / 10,
+                ultimaVez: detalhe.ultimaVez,
+                horarioPico: horaPicoHeroi,
+                diaPico: NOMES_DIAS[diaPicoHeroi],
+                maiorSequencia: maiorSequenciaPorHeroi.get(item[0]) || 1,
+                lado: detalhe.iluminados >= detalhe.temidos ? 'Iluminados · ' + detalhe.iluminados : 'Temidos · ' + detalhe.temidos,
+                maisJogaJunto: junto ? {nome: pessoaJunta && pessoaJunta.personaname ? pessoaJunta.personaname : String(junto[0]), partidas: junto[1]} : null,
+                doMomento: topoMomento[0] === item[0]
+            };
         }),
         companheiros: topCompanheiros.map(function(item) {
-            const pessoa = infoPessoa(item[0], item[1]);
+            const pessoa = infoPessoa(item[0], item[1], heroisDosCompanheiros.get(item[0]));
             const favorito = maiores(heroisDosCompanheiros.get(item[0]) || new Map(), 1)[0];
             if (favorito) {
                 const heroi = infoHeroi(favorito[0]);
@@ -233,7 +350,7 @@ async function principal() {
             return pessoa;
         }),
         adversarios: topAdversarios.map(function(item) {
-            return infoPessoa(item[0], item[1]);
+            return infoPessoa(item[0], item[1], heroisDosAdversarios.get(item[0]));
         })
     };
     const destinoPadrao = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'json', 'estatisticas.json');
