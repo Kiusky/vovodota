@@ -760,9 +760,9 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198347332329/",
       "pais": "SG",
       "status": {
-        "estado": "online",
-        "jogo": null,
-        "jogoId": null
+        "estado": "jogando",
+        "jogo": "DayZ",
+        "jogoId": 221100
       },
       "ultimaOnline": 0,
       "criadaEm": "29/11/2016",
