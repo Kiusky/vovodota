@@ -12,19 +12,19 @@
     "jogoId": 570
   },
   "totalAnalisadas": 396,
-  "primeiraData": 1786829314,
-  "ultimaData": 1798749945,
+  "primeiraData": 1786832754,
+  "ultimaData": 1798838386,
   "heroisDiferentes": 52,
-  "companheirosDiferentes": 327,
-  "adversariosDiferentes": 564,
-  "classificadas": 223,
-  "naoClassificadas": 173,
+  "companheirosDiferentes": 329,
+  "adversariosDiferentes": 563,
+  "classificadas": 222,
+  "naoClassificadas": 174,
   "iluminados": 203,
   "temidos": 193,
   "partidasPorDia": 3.3,
   "diaMaisJogado": {
     "dia": "sexta",
-    "partidas": 68
+    "partidas": 69
   },
   "diasSemana": [
     {
@@ -45,11 +45,11 @@
     },
     {
       "dia": "sexta",
-      "partidas": 68
+      "partidas": 69
     },
     {
       "dia": "sábado",
-      "partidas": 58
+      "partidas": 57
     },
     {
       "dia": "domingo",
@@ -67,12 +67,21 @@
     "partidas": 8
   },
   "heroiMomento": {
-    "id": 25,
-    "nome": "Lina",
-    "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-    "partidas": 8
+    "id": 40,
+    "nome": "Venomancer",
+    "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
+    "partidas": 7
   },
   "ultimas": [
+    {
+      "id": 40,
+      "nome": "Venomancer",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
+      "data": 1798838386,
+      "lobby": 0,
+      "lado": "iluminados",
+      "resultado": null
+    },
     {
       "id": 31,
       "nome": "Lich",
@@ -243,15 +252,6 @@
       "lobby": 0,
       "lado": "iluminados",
       "resultado": null
-    },
-    {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798405297,
-      "lobby": 7,
-      "lado": "iluminados",
-      "resultado": null
     }
   ],
   "herois": [
@@ -259,18 +259,18 @@
       "id": 40,
       "nome": "Venomancer",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "partidas": 55,
-      "percentual": 13.9,
-      "ultimaVez": 1798744260,
+      "partidas": 56,
+      "percentual": 14.1,
+      "ultimaVez": 1798838386,
       "horarioPico": 16,
       "diaPico": "sexta",
       "maiorSequencia": 5,
-      "lado": "Iluminados · 28",
+      "lado": "Iluminados · 29",
       "maisJogaJunto": {
         "nome": "Ⱪiusⱪy",
         "partidas": 6
       },
-      "doMomento": false
+      "doMomento": true
     },
     {
       "id": 42,
@@ -338,7 +338,7 @@
         "nome": "Ⱪiusⱪy",
         "partidas": 4
       },
-      "doMomento": true
+      "doMomento": false
     },
     {
       "id": 102,
