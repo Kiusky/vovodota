@@ -12,19 +12,19 @@
     "jogoId": 570
   },
   "totalAnalisadas": 396,
-  "primeiraData": 1786836819,
-  "ultimaData": 1798839695,
+  "primeiraData": 1786913879,
+  "ultimaData": 1798841531,
   "heroisDiferentes": 52,
-  "companheirosDiferentes": 327,
-  "adversariosDiferentes": 563,
-  "classificadas": 221,
-  "naoClassificadas": 175,
+  "companheirosDiferentes": 325,
+  "adversariosDiferentes": 564,
+  "classificadas": 220,
+  "naoClassificadas": 176,
   "iluminados": 204,
   "temidos": 192,
   "partidasPorDia": 3.3,
   "diaMaisJogado": {
     "dia": "sexta",
-    "partidas": 70
+    "partidas": 71
   },
   "diasSemana": [
     {
@@ -45,11 +45,11 @@
     },
     {
       "dia": "sexta",
-      "partidas": 70
+      "partidas": 71
     },
     {
       "dia": "sábado",
-      "partidas": 56
+      "partidas": 55
     },
     {
       "dia": "domingo",
@@ -73,6 +73,15 @@
     "partidas": 8
   },
   "ultimas": [
+    {
+      "id": 25,
+      "nome": "Lina",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
+      "data": 1798841531,
+      "lobby": 0,
+      "lado": "iluminados",
+      "resultado": null
+    },
     {
       "id": 40,
       "nome": "Venomancer",
@@ -243,15 +252,6 @@
       "lobby": 7,
       "lado": "temidos",
       "resultado": null
-    },
-    {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798410190,
-      "lobby": 0,
-      "lado": "temidos",
-      "resultado": null
     }
   ],
   "herois": [
@@ -307,6 +307,23 @@
       "doMomento": false
     },
     {
+      "id": 25,
+      "nome": "Lina",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
+      "partidas": 29,
+      "percentual": 7.3,
+      "ultimaVez": 1798841531,
+      "horarioPico": 17,
+      "diaPico": "sábado",
+      "maiorSequencia": 4,
+      "lado": "Iluminados · 17",
+      "maisJogaJunto": {
+        "nome": "Ⱪiusⱪy",
+        "partidas": 4
+      },
+      "doMomento": false
+    },
+    {
       "id": 28,
       "nome": "Slardar",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/slardar.png",
@@ -320,23 +337,6 @@
       "maisJogaJunto": {
         "nome": "Ⱪiusⱪy",
         "partidas": 3
-      },
-      "doMomento": false
-    },
-    {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "partidas": 28,
-      "percentual": 7.1,
-      "ultimaVez": 1798672011,
-      "horarioPico": 16,
-      "diaPico": "sábado",
-      "maiorSequencia": 4,
-      "lado": "Iluminados · 16",
-      "maisJogaJunto": {
-        "nome": "Ⱪiusⱪy",
-        "partidas": 4
       },
       "doMomento": false
     },
@@ -367,8 +367,8 @@
       "pais": "BR",
       "status": {
         "estado": "jogando",
-        "jogo": "Bongo Cat",
-        "jogoId": 3419430
+        "jogo": "Dota 2",
+        "jogoId": 570
       },
       "ultimaOnline": 1798778061,
       "criadaEm": "20/08/2013",
@@ -760,7 +760,7 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198347332329/",
       "pais": "SG",
       "status": {
-        "estado": "offline",
+        "estado": "online",
         "jogo": null,
         "jogoId": null
       },
