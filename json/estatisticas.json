@@ -12,19 +12,19 @@
     "jogoId": 570
   },
   "totalAnalisadas": 396,
-  "primeiraData": 1786913879,
-  "ultimaData": 1798841531,
+  "primeiraData": 1786917030,
+  "ultimaData": 1798843972,
   "heroisDiferentes": 52,
   "companheirosDiferentes": 325,
-  "adversariosDiferentes": 563,
+  "adversariosDiferentes": 567,
   "classificadas": 220,
   "naoClassificadas": 176,
-  "iluminados": 204,
-  "temidos": 192,
+  "iluminados": 205,
+  "temidos": 191,
   "partidasPorDia": 3.3,
   "diaMaisJogado": {
     "dia": "sexta",
-    "partidas": 71
+    "partidas": 72
   },
   "diasSemana": [
     {
@@ -45,7 +45,7 @@
     },
     {
       "dia": "sexta",
-      "partidas": 71
+      "partidas": 72
     },
     {
       "dia": "sábado",
@@ -53,7 +53,7 @@
     },
     {
       "dia": "domingo",
-      "partidas": 51
+      "partidas": 50
     }
   ],
   "horarioPico": {
@@ -73,6 +73,15 @@
     "partidas": 8
   },
   "ultimas": [
+    {
+      "id": 25,
+      "nome": "Lina",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
+      "data": 1798843972,
+      "lobby": 0,
+      "lado": "iluminados",
+      "resultado": null
+    },
     {
       "id": 25,
       "nome": "Lina",
@@ -243,15 +252,6 @@
       "lobby": 7,
       "lado": "temidos",
       "resultado": null
-    },
-    {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798484017,
-      "lobby": 7,
-      "lado": "temidos",
-      "resultado": null
     }
   ],
   "herois": [
@@ -310,16 +310,16 @@
       "id": 25,
       "nome": "Lina",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "partidas": 29,
-      "percentual": 7.3,
-      "ultimaVez": 1798841531,
+      "partidas": 30,
+      "percentual": 7.6,
+      "ultimaVez": 1798843972,
       "horarioPico": 17,
       "diaPico": "sábado",
       "maiorSequencia": 4,
-      "lado": "Iluminados · 17",
+      "lado": "Iluminados · 18",
       "maisJogaJunto": {
         "nome": "Ⱪiusⱪy",
-        "partidas": 4
+        "partidas": 5
       },
       "doMomento": false
     },
@@ -374,7 +374,7 @@
       "criadaEm": "20/08/2013",
       "nivel": 52,
       "percentual": 16.4,
-      "ultimaVez": 1798580351,
+      "ultimaVez": 1798843972,
       "horarioPico": 16,
       "herois": [
         {
@@ -406,7 +406,7 @@
     {
       "nome": "Mugetsu",
       "foto": "https://avatars.steamstatic.com/ad0392ff36be024159b0fcd29c8ff55d45fa6863_medium.jpg",
-      "partidas": 28,
+      "partidas": 27,
       "urlPerfil": "https://steamcommunity.com/profiles/76561198149073316/",
       "pais": "",
       "status": {
@@ -417,7 +417,7 @@
       "ultimaOnline": 0,
       "criadaEm": "08/08/2014",
       "nivel": 7,
-      "percentual": 7.1,
+      "percentual": 6.8,
       "ultimaVez": 1798580351,
       "horarioPico": 16,
       "herois": [
