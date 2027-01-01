@@ -632,9 +632,9 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198300425418/",
       "pais": "BR",
       "status": {
-        "estado": "online",
-        "jogo": null,
-        "jogoId": null
+        "estado": "jogando",
+        "jogo": "Dota 2",
+        "jogoId": 570
       },
       "ultimaOnline": 0,
       "criadaEm": "25/04/2016",
