@@ -12,19 +12,19 @@
     "jogoId": null
   },
   "totalAnalisadas": 396,
-  "primeiraData": 1786742851,
-  "ultimaData": 1798672011,
+  "primeiraData": 1786829314,
+  "ultimaData": 1798749945,
   "heroisDiferentes": 52,
   "companheirosDiferentes": 327,
   "adversariosDiferentes": 566,
-  "classificadas": 222,
-  "naoClassificadas": 174,
-  "iluminados": 202,
-  "temidos": 194,
+  "classificadas": 223,
+  "naoClassificadas": 173,
+  "iluminados": 203,
+  "temidos": 193,
   "partidasPorDia": 3.3,
   "diaMaisJogado": {
     "dia": "sexta",
-    "partidas": 72
+    "partidas": 68
   },
   "diasSemana": [
     {
@@ -41,11 +41,11 @@
     },
     {
       "dia": "quinta",
-      "partidas": 59
+      "partidas": 63
     },
     {
       "dia": "sexta",
-      "partidas": 72
+      "partidas": 68
     },
     {
       "dia": "sábado",
@@ -58,7 +58,7 @@
   ],
   "horarioPico": {
     "hora": 16,
-    "partidas": 122
+    "partidas": 121
   },
   "maiorSequencia": {
     "id": 102,
@@ -70,9 +70,41 @@
     "id": 25,
     "nome": "Lina",
     "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-    "partidas": 9
+    "partidas": 8
   },
   "ultimas": [
+    {
+      "id": 31,
+      "nome": "Lich",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lich.png",
+      "data": 1798749945,
+      "lobby": 0,
+      "lado": "iluminados"
+    },
+    {
+      "id": 84,
+      "nome": "Ogre Magi",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ogre_magi.png",
+      "data": 1798748035,
+      "lobby": 0,
+      "lado": "iluminados"
+    },
+    {
+      "id": 40,
+      "nome": "Venomancer",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
+      "data": 1798744260,
+      "lobby": 7,
+      "lado": "iluminados"
+    },
+    {
+      "id": 40,
+      "nome": "Venomancer",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
+      "data": 1798740761,
+      "lobby": 7,
+      "lado": "iluminados"
+    },
     {
       "id": 25,
       "nome": "Lina",
@@ -200,38 +232,6 @@
       "data": 1798405297,
       "lobby": 7,
       "lado": "iluminados"
-    },
-    {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798402531,
-      "lobby": 7,
-      "lado": "iluminados"
-    },
-    {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798399106,
-      "lobby": 7,
-      "lado": "temidos"
-    },
-    {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798326715,
-      "lobby": 0,
-      "lado": "iluminados"
-    },
-    {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798324511,
-      "lobby": 0,
-      "lado": "iluminados"
     }
   ],
   "herois": [
@@ -239,8 +239,8 @@
       "id": 40,
       "nome": "Venomancer",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "partidas": 53,
-      "percentual": 13.4
+      "partidas": 55,
+      "percentual": 13.9
     },
     {
       "id": 42,
@@ -335,13 +335,13 @@
       }
     },
     {
-      "nome": "Winchester 1873",
-      "foto": "https://avatars.steamstatic.com/bb2445eec4cf5420df26f81f509f2e712180abb1_medium.jpg",
-      "partidas": 14,
+      "nome": "Malcolm",
+      "foto": "https://avatars.steamstatic.com/c55131501f891d4200df40d97ce354a6c351f967_medium.jpg",
+      "partidas": 13,
       "heroiFavorito": {
-        "id": 21,
-        "nome": "Windranger",
-        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/windrunner.png",
+        "id": 93,
+        "nome": "Slark",
+        "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/slark.png",
         "partidas": 4
       }
     }
@@ -351,11 +351,6 @@
       "nome": "BolicoPreto",
       "foto": "https://avatars.steamstatic.com/8cae7297a0c3707306035d91228412a3362a725a_medium.jpg",
       "partidas": 5
-    },
-    {
-      "nome": "TT",
-      "foto": "https://avatars.steamstatic.com/96e8bf015032cb9cbcd73a2dc2931a974aa1eb3c_medium.jpg",
-      "partidas": 3
     },
     {
       "nome": "larissa",
@@ -375,6 +370,11 @@
     {
       "nome": "€Ł ĆΔŁƗЖŦØ",
       "foto": "https://avatars.steamstatic.com/50d417c0cab0a969919bd1ed9b1c2ff63c5b5d62_medium.jpg",
+      "partidas": 2
+    },
+    {
+      "nome": "l30n4rd0",
+      "foto": "https://avatars.steamstatic.com/c4f4414f11e0b65d161850ef52ceee136021dbcf_medium.jpg",
       "partidas": 2
     }
   ]
