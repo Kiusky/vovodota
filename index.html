@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="estatisticas.css">
+    <link rel="stylesheet" href="estatisticas.css?v=20270101b">
 </head>
 <body class="carregando antes-de-entrar">
 
@@ -552,17 +552,19 @@ document.addEventListener('DOMContentLoaded', function() {
         if (detalhe) meio.appendChild(detalhe);
         meio.appendChild(barra(percentualBarra));
         item.appendChild(meio);
-        if (pessoa && pessoa.urlPerfil) {
-            const link = document.createElement('a');
-            link.href = pessoa.urlPerfil;
-            link.target = '_blank';
-            link.rel = 'noopener';
-            link.className = 'estatisticas-caixinha';
-            link.title = 'Abrir a Steam de ' + nome;
-            link.appendChild(item);
-            link.appendChild(balaoDaPessoa(pessoa, tipo));
-            sonsNaCaixinha(link);
-            return link;
+        if (pessoa) {
+            const caixa = document.createElement(pessoa.urlPerfil ? 'a' : 'div');
+            if (pessoa.urlPerfil) {
+                caixa.href = pessoa.urlPerfil;
+                caixa.target = '_blank';
+                caixa.rel = 'noopener';
+                caixa.title = 'Abrir a Steam de ' + nome;
+            }
+            caixa.className = 'estatisticas-caixinha';
+            caixa.appendChild(item);
+            caixa.appendChild(balaoDaPessoa(pessoa, tipo));
+            sonsNaCaixinha(caixa);
+            return caixa;
         }
         return item;
     }

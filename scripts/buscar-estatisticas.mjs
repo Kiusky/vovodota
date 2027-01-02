@@ -110,8 +110,10 @@ async function buscarDetalhes(chave, partidas) {
     const detalhes = new Map();
     for (const partida of partidas) {
         try {
-            const dados = await consultar('IDOTA2Match_570/GetMatchDetails/v1/', {key: chave, match_id: partida.match_id});
-            if (dados.result) detalhes.set(partida.match_id, dados.result);
+            const resposta = await fetch('https://api.opendota.com/api/matches/' + partida.match_id);
+            if (!resposta.ok) continue;
+            const dados = await resposta.json();
+            if (dados && typeof dados.radiant_win === 'boolean') detalhes.set(partida.match_id, dados);
         } catch (erro) {}
     }
     return detalhes;
