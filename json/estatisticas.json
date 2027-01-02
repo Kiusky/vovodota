@@ -968,9 +968,9 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561197996454831/",
       "pais": "US",
       "status": {
-        "estado": "jogando",
-        "jogo": "Counter-Strike 2",
-        "jogoId": 730
+        "estado": "online",
+        "jogo": null,
+        "jogoId": null
       },
       "ultimaOnline": 0,
       "criadaEm": "09/02/2008",
