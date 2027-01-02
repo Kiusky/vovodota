@@ -290,19 +290,7 @@
       "data": 1798672011,
       "lobby": 0,
       "lado": "temidos",
-      "resultado": {
-        "vitoria": false,
-        "selo": "apertada",
-        "placar": [
-          40,
-          42
-        ],
-        "duracao": 2179,
-        "abates": 12,
-        "mortes": 6,
-        "assistencias": 6,
-        "ouroPorMinuto": 1414
-      }
+      "resultado": null
     },
     {
       "id": 85,
@@ -1001,8 +989,8 @@
       "pais": "SG",
       "status": {
         "estado": "jogando",
-        "jogo": "Dota 2",
-        "jogoId": 570
+        "jogo": "DayZ",
+        "jogoId": 221100
       },
       "ultimaOnline": 0,
       "criadaEm": "29/11/2016",
