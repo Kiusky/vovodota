@@ -353,19 +353,7 @@
       "data": 1798580351,
       "lobby": 0,
       "lado": "temidos",
-      "resultado": {
-        "vitoria": true,
-        "selo": "apertada",
-        "placar": [
-          28,
-          31
-        ],
-        "duracao": 1211,
-        "abates": 3,
-        "mortes": 5,
-        "assistencias": 9,
-        "ouroPorMinuto": 746
-      }
+      "resultado": null
     },
     {
       "id": 40,
