@@ -353,7 +353,19 @@
       "data": 1798580351,
       "lobby": 0,
       "lado": "temidos",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": "apertada",
+        "placar": [
+          28,
+          31
+        ],
+        "duracao": 1211,
+        "abates": 3,
+        "mortes": 5,
+        "assistencias": 9,
+        "ouroPorMinuto": 746
+      }
     },
     {
       "id": 40,
@@ -594,9 +606,9 @@
       "urlPerfil": "https://steamcommunity.com/id/kiusky/",
       "pais": "BR",
       "status": {
-        "estado": "offline",
-        "jogo": null,
-        "jogoId": null
+        "estado": "jogando",
+        "jogo": "Bongo Cat",
+        "jogoId": 3419430
       },
       "ultimaOnline": 1798857143,
       "criadaEm": "20/08/2013",
