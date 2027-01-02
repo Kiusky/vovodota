@@ -650,7 +650,7 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198149073316/",
       "pais": "",
       "status": {
-        "estado": "offline",
+        "estado": "online",
         "jogo": null,
         "jogoId": null
       },
@@ -872,9 +872,9 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198300425418/",
       "pais": "BR",
       "status": {
-        "estado": "jogando",
-        "jogo": "Dota 2",
-        "jogoId": 570
+        "estado": "offline",
+        "jogo": null,
+        "jogoId": null
       },
       "ultimaOnline": 0,
       "criadaEm": "25/04/2016",
@@ -968,9 +968,9 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561197996454831/",
       "pais": "US",
       "status": {
-        "estado": "offline",
-        "jogo": null,
-        "jogoId": null
+        "estado": "jogando",
+        "jogo": "Counter-Strike 2",
+        "jogoId": 730
       },
       "ultimaOnline": 0,
       "criadaEm": "09/02/2008",
