@@ -290,7 +290,19 @@
       "data": 1798672011,
       "lobby": 0,
       "lado": "temidos",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": "apertada",
+        "placar": [
+          40,
+          42
+        ],
+        "duracao": 2179,
+        "abates": 12,
+        "mortes": 6,
+        "assistencias": 6,
+        "ouroPorMinuto": 1414
+      }
     },
     {
       "id": 85,
@@ -988,9 +1000,9 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198347332329/",
       "pais": "SG",
       "status": {
-        "estado": "jogando",
-        "jogo": "DayZ",
-        "jogoId": 221100
+        "estado": "online",
+        "jogo": null,
+        "jogoId": null
       },
       "ultimaOnline": 0,
       "criadaEm": "29/11/2016",
