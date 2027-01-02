@@ -782,11 +782,11 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198010209500/",
       "pais": "BR",
       "status": {
-        "estado": "online",
+        "estado": "offline",
         "jogo": null,
         "jogoId": null
       },
-      "ultimaOnline": 1798704864,
+      "ultimaOnline": 1798873789,
       "criadaEm": "21/05/2009",
       "nivel": 13,
       "percentual": 5.1,
