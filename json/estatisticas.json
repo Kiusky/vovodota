@@ -12,11 +12,11 @@
     "jogoId": 570
   },
   "totalAnalisadas": 396,
-  "primeiraData": 1786917030,
-  "ultimaData": 1798843972,
+  "primeiraData": 1786920390,
+  "ultimaData": 1798846146,
   "heroisDiferentes": 52,
   "companheirosDiferentes": 325,
-  "adversariosDiferentes": 567,
+  "adversariosDiferentes": 568,
   "classificadas": 220,
   "naoClassificadas": 176,
   "iluminados": 205,
@@ -24,7 +24,7 @@
   "partidasPorDia": 3.3,
   "diaMaisJogado": {
     "dia": "sexta",
-    "partidas": 72
+    "partidas": 73
   },
   "diasSemana": [
     {
@@ -45,7 +45,7 @@
     },
     {
       "dia": "sexta",
-      "partidas": 72
+      "partidas": 73
     },
     {
       "dia": "sábado",
@@ -53,12 +53,12 @@
     },
     {
       "dia": "domingo",
-      "partidas": 50
+      "partidas": 49
     }
   ],
   "horarioPico": {
     "hora": 16,
-    "partidas": 122
+    "partidas": 121
   },
   "maiorSequencia": {
     "id": 102,
@@ -67,12 +67,33 @@
     "partidas": 8
   },
   "heroiMomento": {
-    "id": 40,
-    "nome": "Venomancer",
-    "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-    "partidas": 8
+    "id": 25,
+    "nome": "Lina",
+    "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
+    "partidas": 7
   },
   "ultimas": [
+    {
+      "id": 25,
+      "nome": "Lina",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
+      "data": 1798846146,
+      "lobby": 0,
+      "lado": "iluminados",
+      "resultado": {
+        "vitoria": true,
+        "selo": "folga",
+        "placar": [
+          47,
+          29
+        ],
+        "duracao": 1731,
+        "abates": 9,
+        "mortes": 5,
+        "assistencias": 12,
+        "ouroPorMinuto": 1301
+      }
+    },
     {
       "id": 25,
       "nome": "Lina",
@@ -80,7 +101,19 @@
       "data": 1798843972,
       "lobby": 0,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": "massacre",
+        "placar": [
+          18,
+          33
+        ],
+        "duracao": 1798,
+        "abates": 6,
+        "mortes": 7,
+        "assistencias": 1,
+        "ouroPorMinuto": 860
+      }
     },
     {
       "id": 25,
@@ -89,7 +122,19 @@
       "data": 1798841531,
       "lobby": 0,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": "apertada",
+        "placar": [
+          33,
+          32
+        ],
+        "duracao": 1894,
+        "abates": 5,
+        "mortes": 3,
+        "assistencias": 11,
+        "ouroPorMinuto": 1223
+      }
     },
     {
       "id": 40,
@@ -98,7 +143,19 @@
       "data": 1798839695,
       "lobby": 0,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": null,
+        "placar": [
+          37,
+          28
+        ],
+        "duracao": 1507,
+        "abates": 1,
+        "mortes": 6,
+        "assistencias": 17,
+        "ouroPorMinuto": 878
+      }
     },
     {
       "id": 40,
@@ -107,7 +164,19 @@
       "data": 1798838386,
       "lobby": 0,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": "folga",
+        "placar": [
+          31,
+          5
+        ],
+        "duracao": 838,
+        "abates": 6,
+        "mortes": 0,
+        "assistencias": 8,
+        "ouroPorMinuto": 939
+      }
     },
     {
       "id": 31,
@@ -116,7 +185,19 @@
       "data": 1798749945,
       "lobby": 0,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": "apertada",
+        "placar": [
+          37,
+          39
+        ],
+        "duracao": 1593,
+        "abates": 1,
+        "mortes": 8,
+        "assistencias": 17,
+        "ouroPorMinuto": 578
+      }
     },
     {
       "id": 84,
@@ -125,7 +206,19 @@
       "data": 1798748035,
       "lobby": 0,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": "massacre",
+        "placar": [
+          16,
+          47
+        ],
+        "duracao": 1502,
+        "abates": 3,
+        "mortes": 8,
+        "assistencias": 4,
+        "ouroPorMinuto": 795
+      }
     },
     {
       "id": 40,
@@ -134,7 +227,19 @@
       "data": 1798744260,
       "lobby": 7,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": "apertada",
+        "placar": [
+          43,
+          48
+        ],
+        "duracao": 3072,
+        "abates": 7,
+        "mortes": 7,
+        "assistencias": 19,
+        "ouroPorMinuto": 415
+      }
     },
     {
       "id": 40,
@@ -143,7 +248,19 @@
       "data": 1798740761,
       "lobby": 7,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": "folga",
+        "placar": [
+          53,
+          22
+        ],
+        "duracao": 2503,
+        "abates": 6,
+        "mortes": 3,
+        "assistencias": 18,
+        "ouroPorMinuto": 433
+      }
     },
     {
       "id": 25,
@@ -152,7 +269,19 @@
       "data": 1798672011,
       "lobby": 0,
       "lado": "temidos",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": "apertada",
+        "placar": [
+          40,
+          42
+        ],
+        "duracao": 2179,
+        "abates": 12,
+        "mortes": 6,
+        "assistencias": 6,
+        "ouroPorMinuto": 1414
+      }
     },
     {
       "id": 85,
@@ -161,7 +290,19 @@
       "data": 1798668381,
       "lobby": 7,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": null,
+        "placar": [
+          27,
+          34
+        ],
+        "duracao": 2910,
+        "abates": 2,
+        "mortes": 6,
+        "assistencias": 18,
+        "ouroPorMinuto": 298
+      }
     },
     {
       "id": 40,
@@ -170,7 +311,19 @@
       "data": 1798664786,
       "lobby": 7,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": null,
+        "placar": [
+          44,
+          35
+        ],
+        "duracao": 2824,
+        "abates": 5,
+        "mortes": 10,
+        "assistencias": 15,
+        "ouroPorMinuto": 413
+      }
     },
     {
       "id": 85,
@@ -179,7 +332,19 @@
       "data": 1798580351,
       "lobby": 0,
       "lado": "temidos",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": "apertada",
+        "placar": [
+          28,
+          31
+        ],
+        "duracao": 1211,
+        "abates": 3,
+        "mortes": 5,
+        "assistencias": 9,
+        "ouroPorMinuto": 746
+      }
     },
     {
       "id": 40,
@@ -188,7 +353,19 @@
       "data": 1798578831,
       "lobby": 0,
       "lado": "temidos",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": "massacre",
+        "placar": [
+          20,
+          40
+        ],
+        "duracao": 1244,
+        "abates": 4,
+        "mortes": 8,
+        "assistencias": 8,
+        "ouroPorMinuto": 695
+      }
     },
     {
       "id": 53,
@@ -197,7 +374,19 @@
       "data": 1798577202,
       "lobby": 0,
       "lado": "temidos",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": "massacre",
+        "placar": [
+          24,
+          42
+        ],
+        "duracao": 1283,
+        "abates": 1,
+        "mortes": 9,
+        "assistencias": 6,
+        "ouroPorMinuto": 770
+      }
     },
     {
       "id": 25,
@@ -206,7 +395,19 @@
       "data": 1798574290,
       "lobby": 0,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": "apertada",
+        "placar": [
+          36,
+          37
+        ],
+        "duracao": 2029,
+        "abates": 8,
+        "mortes": 7,
+        "assistencias": 12,
+        "ouroPorMinuto": 1443
+      }
     },
     {
       "id": 40,
@@ -215,7 +416,19 @@
       "data": 1798570947,
       "lobby": 7,
       "lado": "temidos",
-      "resultado": null
+      "resultado": {
+        "vitoria": false,
+        "selo": "massacre",
+        "placar": [
+          52,
+          73
+        ],
+        "duracao": 2514,
+        "abates": 12,
+        "mortes": 10,
+        "assistencias": 21,
+        "ouroPorMinuto": 509
+      }
     },
     {
       "id": 85,
@@ -224,7 +437,19 @@
       "data": 1798493971,
       "lobby": 0,
       "lado": "temidos",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": null,
+        "placar": [
+          36,
+          27
+        ],
+        "duracao": 1514,
+        "abates": 4,
+        "mortes": 3,
+        "assistencias": 16,
+        "ouroPorMinuto": 1168
+      }
     },
     {
       "id": 25,
@@ -233,7 +458,19 @@
       "data": 1798491345,
       "lobby": 0,
       "lado": "temidos",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": null,
+        "placar": [
+          43,
+          34
+        ],
+        "duracao": 1937,
+        "abates": 7,
+        "mortes": 6,
+        "assistencias": 5,
+        "ouroPorMinuto": 1227
+      }
     },
     {
       "id": 25,
@@ -242,16 +479,19 @@
       "data": 1798489600,
       "lobby": 0,
       "lado": "iluminados",
-      "resultado": null
-    },
-    {
-      "id": 40,
-      "nome": "Venomancer",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
-      "data": 1798486861,
-      "lobby": 7,
-      "lado": "temidos",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": null,
+        "placar": [
+          26,
+          33
+        ],
+        "duracao": 1353,
+        "abates": 2,
+        "mortes": 2,
+        "assistencias": 6,
+        "ouroPorMinuto": 911
+      }
     }
   ],
   "herois": [
@@ -270,7 +510,7 @@
         "nome": "Ⱪiusⱪy",
         "partidas": 6
       },
-      "doMomento": true
+      "doMomento": false
     },
     {
       "id": 42,
@@ -310,18 +550,18 @@
       "id": 25,
       "nome": "Lina",
       "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "partidas": 30,
-      "percentual": 7.6,
-      "ultimaVez": 1798843972,
+      "partidas": 31,
+      "percentual": 7.8,
+      "ultimaVez": 1798846146,
       "horarioPico": 17,
       "diaPico": "sábado",
       "maiorSequencia": 4,
-      "lado": "Iluminados · 18",
+      "lado": "Iluminados · 19",
       "maisJogaJunto": {
         "nome": "Ⱪiusⱪy",
-        "partidas": 5
+        "partidas": 6
       },
-      "doMomento": false
+      "doMomento": true
     },
     {
       "id": 28,
@@ -367,14 +607,14 @@
       "pais": "BR",
       "status": {
         "estado": "jogando",
-        "jogo": "Dota 2",
-        "jogoId": 570
+        "jogo": "Bongo Cat",
+        "jogoId": 3419430
       },
       "ultimaOnline": 1798778061,
       "criadaEm": "20/08/2013",
       "nivel": 52,
       "percentual": 16.4,
-      "ultimaVez": 1798843972,
+      "ultimaVez": 1798846146,
       "horarioPico": 16,
       "herois": [
         {
@@ -406,7 +646,7 @@
     {
       "nome": "Mugetsu",
       "foto": "https://avatars.steamstatic.com/ad0392ff36be024159b0fcd29c8ff55d45fa6863_medium.jpg",
-      "partidas": 27,
+      "partidas": 26,
       "urlPerfil": "https://steamcommunity.com/profiles/76561198149073316/",
       "pais": "",
       "status": {
@@ -417,7 +657,7 @@
       "ultimaOnline": 0,
       "criadaEm": "08/08/2014",
       "nivel": 7,
-      "percentual": 6.8,
+      "percentual": 6.6,
       "ultimaVez": 1798580351,
       "horarioPico": 16,
       "herois": [
@@ -425,7 +665,7 @@
           "id": 34,
           "nome": "Tinker",
           "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tinker.png",
-          "partidas": 6
+          "partidas": 5
         },
         {
           "id": 136,
@@ -444,7 +684,7 @@
         "id": 34,
         "nome": "Tinker",
         "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tinker.png",
-        "partidas": 6
+        "partidas": 5
       }
     },
     {
@@ -760,9 +1000,9 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198347332329/",
       "pais": "SG",
       "status": {
-        "estado": "jogando",
-        "jogo": "Dota 2",
-        "jogoId": 570
+        "estado": "online",
+        "jogo": null,
+        "jogoId": null
       },
       "ultimaOnline": 0,
       "criadaEm": "29/11/2016",
