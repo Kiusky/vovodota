@@ -606,11 +606,11 @@
       "urlPerfil": "https://steamcommunity.com/id/kiusky/",
       "pais": "BR",
       "status": {
-        "estado": "jogando",
-        "jogo": "Bongo Cat",
-        "jogoId": 3419430
+        "estado": "offline",
+        "jogo": null,
+        "jogoId": null
       },
-      "ultimaOnline": 1798778061,
+      "ultimaOnline": 1798857143,
       "criadaEm": "20/08/2013",
       "nivel": 52,
       "percentual": 16.2,
@@ -782,7 +782,7 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198010209500/",
       "pais": "BR",
       "status": {
-        "estado": "offline",
+        "estado": "online",
         "jogo": null,
         "jogoId": null
       },
