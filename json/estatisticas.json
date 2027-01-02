@@ -164,7 +164,19 @@
       "data": 1798839695,
       "lobby": 0,
       "lado": "iluminados",
-      "resultado": null
+      "resultado": {
+        "vitoria": true,
+        "selo": null,
+        "placar": [
+          37,
+          28
+        ],
+        "duracao": 1507,
+        "abates": 1,
+        "mortes": 6,
+        "assistencias": 17,
+        "ouroPorMinuto": 878
+      }
     },
     {
       "id": 40,
