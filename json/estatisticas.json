@@ -670,7 +670,7 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561199867599754/",
       "pais": "BR",
       "status": {
-        "estado": "online",
+        "estado": "offline",
         "jogo": null,
         "jogoId": null
       },
@@ -761,8 +761,8 @@
       "pais": "SG",
       "status": {
         "estado": "jogando",
-        "jogo": "DayZ",
-        "jogoId": 221100
+        "jogo": "Dota 2",
+        "jogoId": 570
       },
       "ultimaOnline": 0,
       "criadaEm": "29/11/2016",
