@@ -7,16 +7,16 @@
   "contaCriada": 1450204143,
   "criadaEm": "15/12/2015",
   "status": {
-    "estado": "jogando",
-    "jogo": "Dota 2",
-    "jogoId": 570
+    "estado": "offline",
+    "jogo": null,
+    "jogoId": null
   },
   "totalAnalisadas": 396,
-  "primeiraData": 1786920390,
-  "ultimaData": 1798846146,
+  "primeiraData": 1786923174,
+  "ultimaData": 1798848441,
   "heroisDiferentes": 52,
-  "companheirosDiferentes": 325,
-  "adversariosDiferentes": 568,
+  "companheirosDiferentes": 326,
+  "adversariosDiferentes": 567,
   "classificadas": 220,
   "naoClassificadas": 176,
   "iluminados": 205,
@@ -24,7 +24,7 @@
   "partidasPorDia": 3.3,
   "diaMaisJogado": {
     "dia": "sexta",
-    "partidas": 73
+    "partidas": 74
   },
   "diasSemana": [
     {
@@ -45,7 +45,7 @@
     },
     {
       "dia": "sexta",
-      "partidas": 73
+      "partidas": 74
     },
     {
       "dia": "sábado",
@@ -53,7 +53,7 @@
     },
     {
       "dia": "domingo",
-      "partidas": 49
+      "partidas": 48
     }
   ],
   "horarioPico": {
@@ -67,12 +67,33 @@
     "partidas": 8
   },
   "heroiMomento": {
-    "id": 25,
-    "nome": "Lina",
-    "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
+    "id": 40,
+    "nome": "Venomancer",
+    "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
     "partidas": 7
   },
   "ultimas": [
+    {
+      "id": 84,
+      "nome": "Ogre Magi",
+      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ogre_magi.png",
+      "data": 1798848441,
+      "lobby": 0,
+      "lado": "temidos",
+      "resultado": {
+        "vitoria": false,
+        "selo": null,
+        "placar": [
+          29,
+          38
+        ],
+        "duracao": 1404,
+        "abates": 6,
+        "mortes": 9,
+        "assistencias": 14,
+        "ouroPorMinuto": 831
+      }
+    },
     {
       "id": 25,
       "nome": "Lina",
@@ -471,27 +492,6 @@
         "assistencias": 5,
         "ouroPorMinuto": 1227
       }
-    },
-    {
-      "id": 25,
-      "nome": "Lina",
-      "icone": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
-      "data": 1798489600,
-      "lobby": 0,
-      "lado": "iluminados",
-      "resultado": {
-        "vitoria": true,
-        "selo": null,
-        "placar": [
-          26,
-          33
-        ],
-        "duracao": 1353,
-        "abates": 2,
-        "mortes": 2,
-        "assistencias": 6,
-        "ouroPorMinuto": 911
-      }
     }
   ],
   "herois": [
@@ -510,7 +510,7 @@
         "nome": "Ⱪiusⱪy",
         "partidas": 6
       },
-      "doMomento": false
+      "doMomento": true
     },
     {
       "id": 42,
@@ -561,7 +561,7 @@
         "nome": "Ⱪiusⱪy",
         "partidas": 6
       },
-      "doMomento": true
+      "doMomento": false
     },
     {
       "id": 28,
@@ -602,7 +602,7 @@
     {
       "nome": "Ⱪiusⱪy",
       "foto": "https://avatars.steamstatic.com/9c24a00668fc67ca814d4bb622b67fd8782bd43f_medium.jpg",
-      "partidas": 65,
+      "partidas": 64,
       "urlPerfil": "https://steamcommunity.com/id/kiusky/",
       "pais": "BR",
       "status": {
@@ -613,7 +613,7 @@
       "ultimaOnline": 1798778061,
       "criadaEm": "20/08/2013",
       "nivel": 52,
-      "percentual": 16.4,
+      "percentual": 16.2,
       "ultimaVez": 1798846146,
       "horarioPico": 16,
       "herois": [
@@ -1000,9 +1000,9 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198347332329/",
       "pais": "SG",
       "status": {
-        "estado": "online",
-        "jogo": null,
-        "jogoId": null
+        "estado": "jogando",
+        "jogo": "Counter-Strike 2",
+        "jogoId": 730
       },
       "ultimaOnline": 0,
       "criadaEm": "29/11/2016",
