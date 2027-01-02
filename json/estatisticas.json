@@ -1000,9 +1000,9 @@
       "urlPerfil": "https://steamcommunity.com/profiles/76561198347332329/",
       "pais": "SG",
       "status": {
-        "estado": "offline",
-        "jogo": null,
-        "jogoId": null
+        "estado": "jogando",
+        "jogo": "Dota 2",
+        "jogoId": 570
       },
       "ultimaOnline": 0,
       "criadaEm": "29/11/2016",
